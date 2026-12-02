@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Intros de Gecko Apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Russo+One&family=Saira+Condensed:wght@800&family=Orbitron:wght@800&display=block">
 <style>
 @font-face{font-family:'Mont';src:url('Montserrat-Bold.ttf') format('truetype');font-weight:700;font-display:block}
 
@@ -49,6 +52,14 @@ button[aria-pressed=true]{background:rgba(53,208,127,.22);border-color:var(--acc
 .marco.vid video{display:block}
 .pie{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .pie .dato{font-size:11.5px;color:var(--text-dim);margin-left:auto}
+.tipos{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.tipos .etq{font-size:12px;color:var(--text-dim);margin-right:3px}
+.tipos button{font-size:12.5px;padding:6px 11px}
+.t-chakra{font-family:'Chakra Petch',sans-serif;font-weight:700}
+.t-russo{font-family:'Russo One',sans-serif}
+.t-saira{font-family:'Saira Condensed',sans-serif;font-weight:800}
+.t-orbitron{font-family:'Orbitron',sans-serif;font-weight:800}
+.t-mont{font-family:'Mont',sans-serif;font-weight:700}
 
 /* Modo captura: ?captura=A|B&t=1234 deja una sola escena a pantalla completa y
    congelada en ese milisegundo, para sacarle una foto desde Edge headless. */
@@ -65,11 +76,11 @@ body.captura .escena{position:fixed;inset:0;width:100vw;height:100vh;
 
   <!-- A -->
   <div class="pieza">
-    <div class="cab"><span class="num">A</span><span class="tit">Gecko Apps · cinética</span><span class="dur">3.2 s</span></div>
-    <p class="desc">Empieza con un destello en el centro, sin círculo. Las palabras entran por los
-       lados; cuando llegan, el destello estalla y salen los dos círculos. Al mismo tiempo las letras
-       giran en sentido del reloj y se van curvando hasta quedar encerradas dentro del aro: GECKO
-       arriba en positivo y APPS abajo calado en la banda, que es el emblema clásico.</p>
+    <div class="cab"><span class="num">A</span><span class="tit">Gecko Apps · cinética</span><span class="dur">2.6 s</span></div>
+    <p class="desc">Destello en el centro, las palabras entran por los lados, el destello estalla y
+       salen los dos círculos. Al mismo tiempo las letras giran en sentido del reloj y se curvan
+       hasta quedar dentro del aro. Las dos palabras quedan en positivo, no caladas: en la banda
+       rellena del emblema, APPS se perdía contra el fondo.</p>
     <div class="marco">
       <div class="escena eA" onclick="correr(this)"><canvas></canvas></div>
       <video src="video/intro-apps.mp4" controls loop muted playsinline preload="none"></video>
@@ -84,9 +95,18 @@ body.captura .escena{position:fixed;inset:0;width:100vw;height:100vh;
 
   <!-- B -->
   <div class="pieza">
-    <div class="cab"><span class="num">B</span><span class="tit">Gecko Games · enjambre</span><span class="dur">4.0 s</span></div>
-    <p class="desc">Sin círculos. El enjambre arma el gecko y después llegan las letras, también
-       como partículas: GECKO curvado arriba y GAMES curvado abajo, con el bicho en medio.</p>
+    <div class="cab"><span class="num">B</span><span class="tit">Gecko Games · el gecko se desarma</span><span class="dur">5.4 s</span></div>
+    <p class="desc">El enjambre arma el gecko; después el gecko se deshace en píxeles y esos mismos
+       píxeles se reacomodan en GECKO GAMES, en una sola fila. Las letras vibran un momento, colapsan
+       al centro y de ahí salen las iniciales <b>GG</b>.</p>
+    <div class="tipos">
+      <span class="etq">Tipografía:</span>
+      <button class="t-chakra"   aria-pressed="true"  onclick="tipo('chakra')">Chakra Petch</button>
+      <button class="t-russo"    aria-pressed="false" onclick="tipo('russo')">Russo One</button>
+      <button class="t-saira"    aria-pressed="false" onclick="tipo('saira')">Saira Cond.</button>
+      <button class="t-orbitron" aria-pressed="false" onclick="tipo('orbitron')">Orbitron</button>
+      <button class="t-mont"     aria-pressed="false" onclick="tipo('mont')">Montserrat</button>
+    </div>
     <div class="marco">
       <div class="escena eB" onclick="correr(this)"><canvas></canvas></div>
       <video src="video/intro-games.mp4" controls loop muted playsinline preload="none"></video>
@@ -104,6 +124,15 @@ body.captura .escena{position:fixed;inset:0;width:100vw;height:100vh;
 var VERDE = '#35d07f', CLARO = '#a8ffd3';
 var imgGk = new Image(); imgGk.src = '../assets/gecko.png';
 
+var FUENTES = {
+  chakra:   "700 {px}px 'Chakra Petch', sans-serif",
+  russo:    "400 {px}px 'Russo One', sans-serif",
+  saira:    "800 {px}px 'Saira Condensed', sans-serif",
+  orbitron: "800 {px}px 'Orbitron', sans-serif",
+  mont:     "700 {px}px 'Mont', sans-serif"
+};
+var TIPO = 'chakra';
+
 /* Azar con semilla fija: el enjambre tiene que salir IGUAL en cada pasada, o
    la captura cuadro a cuadro (un Edge por cuadro) daria un hormiguero. */
 var _sem = 0;
@@ -112,8 +141,7 @@ function rnd(){ _sem = (_sem * 1103515245 + 12345) & 0x7fffffff; return _sem / 0
 function lim(u){ return u < 0 ? 0 : u > 1 ? 1 : u; }
 function salida(u){ return 1 - Math.pow(1 - u, 3); }
 function tramo(t, ini, dur){ return lim((t - ini) / dur); }
-/* rebote corto al final, para que los circulos no lleguen planos */
-function golpe(u){ var c = 1.70158 + 1; return 1 + c*Math.pow(u-1,3) + 1.70158*Math.pow(u-1,2); }
+function golpe(u){ var c = 2.70158; return 1 + c*Math.pow(u-1,3) + 1.70158*Math.pow(u-1,2); }
 
 /* ---------- el gecko, ya tenido de verde ---------- */
 var cacheTinte = {};
@@ -146,45 +174,86 @@ function puntosGecko(){
   return p;
 }
 
-/* ---------- puntos de un texto, en unidades de alto de letra ---------- */
+/* ---------- puntos de un texto, en unidades de alto de letra ----------
+   Devuelve {p, ancho}: p en unidades donde 1 = alto de la mayuscula, y
+   centrado por la TINTA, no por la caja del tipo. */
 var cacheTx = {};
-function puntosTexto(txt){
-  if(cacheTx[txt]) return cacheTx[txt];
-  var F = 54, c = document.createElement('canvas');
-  var x = c.getContext('2d');
-  x.font = '700 ' + F + 'px Mont, sans-serif';
-  x.letterSpacing = Math.round(F*0.17) + 'px';
-  var an = Math.ceil(x.measureText(txt).width) + F;
-  c.width = an; c.height = F*2;
+function puntosTexto(txt, tipo, espaciado){
+  var clave = txt + '|' + tipo + '|' + espaciado;
+  if(cacheTx[clave]) return cacheTx[clave];
+  var F = 64, fuente = FUENTES[tipo].replace('{px}', F);
+  var c = document.createElement('canvas'), x = c.getContext('2d');
+  x.font = fuente;
+  x.letterSpacing = (F*espaciado) + 'px';
+  var an = Math.ceil(x.measureText(txt).width) + F*2;
+  c.width = an; c.height = F*2.4;
   x = c.getContext('2d');
-  x.font = '700 ' + F + 'px Mont, sans-serif';
-  x.letterSpacing = Math.round(F*0.17) + 'px';
+  x.font = fuente;
+  x.letterSpacing = (F*espaciado) + 'px';
   x.textBaseline = 'middle'; x.fillStyle = '#fff';
-  x.fillText(txt, F/2, F);
-  var d = x.getImageData(0, 0, c.width, c.height).data, p = [], min = 1e9, max = -1e9;
+  x.fillText(txt, F, c.height/2);
+  var d = x.getImageData(0, 0, c.width, c.height).data, p = [];
+  var min = 1e9, max = -1e9, arr = 1e9, aba = -1e9;
   for(var y = 0; y < c.height; y += 2){
     for(var i = 0; i < c.width; i += 2){
       if(d[(y*c.width + i)*4 + 3] > 128){
-        p.push([i/F, (y - F)/F]);
+        p.push([i, y]);
         if(i < min) min = i;
         if(i > max) max = i;
+        if(y < arr) arr = y;
+        if(y > aba) aba = y;
       }
     }
   }
-  /* se centra por la TINTA, no por la caja: measureText se come el espaciado final */
-  var medio = (min + max)/2/F;
-  for(var k = 0; k < p.length; k++) p[k][0] -= medio;
-  cacheTx[txt] = {p:p, ancho:(max - min)/F};
-  return cacheTx[txt];
+  var mx = (min + max)/2, my = (arr + aba)/2, alto = (aba - arr) || F;
+  for(var k = 0; k < p.length; k++){
+    p[k] = [(p[k][0] - mx)/alto, (p[k][1] - my)/alto];
+  }
+  /* paso = separacion entre muestras, en las mismas unidades que p:
+     con eso el pixel se dibuja del tamano del hueco y la malla no se abre */
+  cacheTx[clave] = {p:p, ancho:(max - min)/alto, paso:2/alto, alto:alto};
+  return cacheTx[clave];
+}
+
+/* ---------- el mismo texto, pero macizo y recortado a su tinta ----------
+   Sirve para cerrar la intro en un logo limpio en vez de en puntos. */
+var cacheSol = {};
+function textoSolido(txt, tipo, espaciado){
+  var clave = txt + '|' + tipo + '|' + espaciado;
+  if(cacheSol[clave]) return cacheSol[clave];
+  var F = 220, fuente = FUENTES[tipo].replace('{px}', F);
+  var c = document.createElement('canvas'), x = c.getContext('2d');
+  x.font = fuente; x.letterSpacing = (F*espaciado) + 'px';
+  c.width = Math.ceil(x.measureText(txt).width) + F*2;
+  c.height = F*2.4;
+  x = c.getContext('2d');
+  x.font = fuente; x.letterSpacing = (F*espaciado) + 'px';
+  x.textBaseline = 'middle'; x.fillStyle = VERDE;
+  x.fillText(txt, F, c.height/2);
+  var d = x.getImageData(0, 0, c.width, c.height).data;
+  var min = 1e9, max = -1e9, arr = 1e9, aba = -1e9;
+  for(var y = 0; y < c.height; y++){
+    for(var i = 0; i < c.width; i++){
+      if(d[(y*c.width + i)*4 + 3] > 20){
+        if(i < min) min = i; if(i > max) max = i;
+        if(y < arr) arr = y; if(y > aba) aba = y;
+      }
+    }
+  }
+  var w = max - min + 1, h = aba - arr + 1;
+  var r = document.createElement('canvas'); r.width = w; r.height = h;
+  r.getContext('2d').drawImage(c, min, arr, w, h, 0, 0, w, h);
+  cacheSol[clave] = {c:r, alto:h};
+  return cacheSol[clave];
 }
 
 /* ===================================================================
    A · GECKO APPS — destello, dos circulos, y las letras girando
    =================================================================== */
 var TA = {desIni:0, desDur:620, expIni:620, expDur:420,
-          entIni:120, entDur:640,          // las palabras llegan de los lados
-          curIni:760, curDur:1000,         // giran en sentido del reloj y se curvan
-          aroIni:660, aroDur:820,          // los dos circulos salen del destello
+          entIni:120, entDur:640,
+          curIni:760, curDur:1000,
+          aroIni:660, aroDur:820,
           gkIni:1500, gkDur:560,
           fin:2600};
 
@@ -202,14 +271,12 @@ function cinetica(esc, tFijo){
   /* mismas proporciones que emblema.ps1, sobre un emblema del 80% del alto */
   var S = Math.min(W, H), E = S*0.80, cx = W/2, cy = H/2;
   var rExt = E*0.4805, rInt = E*0.3750, rTxt = E*0.4300, rAro = E*0.3145;
-  var grLin = Math.max(1, E*0.0075), grAro = E*0.0225;
-  var grBanda = rExt - rInt, rMed = (rExt + rInt)/2;
-  var fuente = E*0.0720, track = E*0.0120, ladoGk = E*0.50;
+  var grLin = Math.max(1.4, E*0.0075), grAro = E*0.0225, ladoGk = E*0.50;
+  var fuente = E*0.0720, track = E*0.0120;
 
-  ctx.font = '700 ' + fuente + 'px Mont, sans-serif';
+  ctx.font = '700 ' + fuente + "px 'Mont', sans-serif";
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
 
-  /* coloca una palabra sobre el arco, igual que el emblema */
   function enArco(txt, abajo){
     var ws = [], total = 0;
     for(var i = 0; i < txt.length; i++){
@@ -225,8 +292,7 @@ function cinetica(esc, tFijo){
     for(var k = 0; k < txt.length; k++){
       var paso = (ws[k] + track)/rTxt;
       var a = ang + dir*paso/2;
-      fin.push({ch:txt[k], a:a, rot:a + (abajo ? -Math.PI/2 : Math.PI/2),
-                dx:corre + ws[k]/2});       // posicion dentro de la palabra recta
+      fin.push({ch:txt[k], a:a, rot:a + (abajo ? -Math.PI/2 : Math.PI/2), dx:corre + ws[k]/2});
       corre += ws[k] + track;
       ang += dir*paso;
     }
@@ -234,19 +300,18 @@ function cinetica(esc, tFijo){
   }
 
   /* De recto a curvo: la palabra arranca HORIZONTAL en el punto del circulo que
-     esta 90 grados antes (GECKO a la izquierda, APPS a la derecha) y gira en
-     sentido del reloj hasta su sitio. Se interpola en polares, por eso el
-     camino sale curvo y no una linea recta. */
+     esta 90 grados antes y gira en sentido del reloj hasta su sitio. Se
+     interpola en polares, por eso el camino sale curvo. */
   function preparar(txt, abajo){
     var L = enArco(txt, abajo);
-    var centroIni = abajo ? 0 : Math.PI;          // derecha / izquierda
+    var centroIni = abajo ? 0 : Math.PI;
     var ox = cx + rTxt*Math.cos(centroIni), oy = cy + rTxt*Math.sin(centroIni);
     for(var i = 0; i < L.length; i++){
       var x0 = ox + L[i].dx, y0 = oy;
       L[i].r0 = Math.hypot(x0 - cx, y0 - cy);
       L[i].a0 = Math.atan2(y0 - cy, x0 - cx);
       var a1 = L[i].a;
-      while(a1 < L[i].a0) a1 += Math.PI*2;        // siempre hacia el reloj
+      while(a1 < L[i].a0) a1 += Math.PI*2;
       L[i].a1 = a1;
     }
     return L;
@@ -255,42 +320,32 @@ function cinetica(esc, tFijo){
   var arriba = preparar('GECKO', false);
   var abajo  = preparar('APPS',  true);
 
-  function pintarPalabra(L, t, calar){
+  function pintarPalabra(L, t){
     var uE = salida(tramo(t, TA.entIni, TA.entDur));
     var uC = salida(tramo(t, TA.curIni, TA.curDur));
     if(uE <= 0) return;
-    var ko = calar ? lim((uC - .84)/.16) : 0;
-    /* Mientras vuelan van en verde claro: si fueran del verde de la banda,
-       APPS desapareceria justo al cruzarla. Al asentarse, GECKO vira al verde
-       del emblema y APPS se convierte en el calado. */
     var m = lim((uC - .55)/.45);
-    var col = 'rgb(' + Math.round(168 + (53 - 168)*m) + ',' +
-                       Math.round(255 + (208 - 255)*m) + ',' +
-                       Math.round(211 + (127 - 211)*m) + ')';
-    for(var pasada = 0; pasada < (calar ? 2 : 1); pasada++){
+    ctx.save();
+    ctx.globalAlpha = uE;
+    ctx.fillStyle = 'rgb(' + Math.round(168 + (53 - 168)*m) + ',' +
+                             Math.round(255 + (208 - 255)*m) + ',' +
+                             Math.round(211 + (127 - 211)*m) + ')';
+    for(var i = 0; i < L.length; i++){
+      var g = L[i];
+      var a = g.a0 + (g.a1 - g.a0)*uC;
+      var r = (g.r0 + (rTxt - g.r0)*uC) * (1 + (1 - uE)*0.95);
       ctx.save();
-      if(pasada === 1){ ctx.globalCompositeOperation = 'destination-out'; ctx.globalAlpha = ko; }
-      else { ctx.globalAlpha = uE * (calar ? 1 - ko : 1); ctx.fillStyle = calar ? CLARO : col; }
-      for(var i = 0; i < L.length; i++){
-        var g = L[i];
-        var a = g.a0 + (g.a1 - g.a0)*uC;
-        /* en la entrada viene volando desde fuera, por el mismo radio */
-        var r = g.r0 + (rTxt - g.r0)*uC;
-        r *= 1 + (1 - uE)*0.95;
-        ctx.save();
-        ctx.translate(cx + r*Math.cos(a), cy + r*Math.sin(a));
-        ctx.rotate(g.rot*uC);
-        ctx.fillText(g.ch, 0, 0);
-        ctx.restore();
-      }
+      ctx.translate(cx + r*Math.cos(a), cy + r*Math.sin(a));
+      ctx.rotate(g.rot*uC);
+      ctx.fillText(g.ch, 0, 0);
       ctx.restore();
     }
+    ctx.restore();
   }
 
   function pintar(t){
     ctx.clearRect(0, 0, W, H);
 
-    /* --- destello: crece, y al llegar las letras estalla --- */
     var uD = salida(tramo(t, TA.desIni, TA.desDur));
     var uX = tramo(t, TA.expIni, TA.expDur);
     if(uD > 0){
@@ -306,25 +361,23 @@ function cinetica(esc, tFijo){
       }
     }
 
-    /* --- los dos circulos y la banda de abajo (el reparto clasico) --- */
+    /* los dos circulos. Sin banda rellena: con ella, APPS tiene que ir calado
+       y se lee del color del fondo. Aqui las dos palabras van en positivo. */
     var uA = tramo(t, TA.aroIni, TA.aroDur);
     if(uA > 0){
       var k = golpe(uA);
       ctx.save();
       ctx.globalAlpha = Math.min(1, uA*3);
       ctx.translate(cx, cy); ctx.scale(k, k); ctx.translate(-cx, -cy);
-      ctx.strokeStyle = VERDE; ctx.lineCap = 'butt';
-      ctx.lineWidth = grBanda;                       // banda rellena, mitad de abajo
-      ctx.beginPath(); ctx.arc(cx, cy, rMed, 0, Math.PI); ctx.stroke();
-      ctx.lineWidth = grLin;                         // los dos circulos finos
-      ctx.beginPath(); ctx.arc(cx, cy, rExt - grLin/2, 0, Math.PI*2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(cx, cy, rInt + grLin/2, 0, Math.PI*2); ctx.stroke();
-      ctx.lineWidth = grAro;                         // el aro de dentro
+      ctx.strokeStyle = VERDE;
+      ctx.lineWidth = grLin;
+      ctx.beginPath(); ctx.arc(cx, cy, rExt, 0, Math.PI*2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, rInt, 0, Math.PI*2); ctx.stroke();
+      ctx.lineWidth = grAro;
       ctx.beginPath(); ctx.arc(cx, cy, rAro, 0, Math.PI*2); ctx.stroke();
       ctx.restore();
     }
 
-    /* --- el gecko --- */
     var uG = tramo(t, TA.gkIni, TA.gkDur);
     if(uG > 0){
       var e = golpe(uG), lado = ladoGk*e;
@@ -334,9 +387,8 @@ function cinetica(esc, tFijo){
       ctx.restore();
     }
 
-    /* --- las palabras --- */
-    pintarPalabra(arriba, t, false);
-    pintarPalabra(abajo,  t, true);
+    pintarPalabra(arriba, t);
+    pintarPalabra(abajo,  t);
   }
 
   if(tFijo != null){ pintar(tFijo); return; }
@@ -350,12 +402,15 @@ function cinetica(esc, tFijo){
 }
 
 /* ===================================================================
-   B · GECKO GAMES — enjambre, sin circulos, dos palabras curvadas
+   B · GECKO GAMES — el gecko se desarma en las letras, vibran,
+   colapsan al centro y salen las iniciales
    =================================================================== */
-var TB = {gkIni:0, gkDur:1150, gkEsc:620,
-          t1:1450, t1Dur:1000, t1Esc:620,     // GECKO arriba
-          t2:1800, t2Dur:1000, t2Esc:620,     // GAMES abajo
-          fin:4000};
+var TB = {entIni:0, entDur:1100, entEsc:620,     // el enjambre arma el gecko
+          txIni:1750, txDur:1050, txEsc:520,     // se desarma y forma GECKO GAMES
+          vibIni:3050, vibDur:760,               // vibran
+          colIni:3810, colDur:380,               // colapsan al centro
+          ggIni:4150, ggDur:700,                 // salen las iniciales
+          fin:5400};
 
 function enjambre(esc, tFijo){
   var cv = esc.querySelector('canvas'), ctx = cv.getContext('2d');
@@ -370,57 +425,88 @@ function enjambre(esc, tFijo){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   var S = Math.min(W, H), cx = W/2, cy = H/2;
-  var ladoGk = S*0.42, rTx = S*0.40;
-  var fuera = Math.max(W, H)*0.85;
+  var ladoGk = S*0.52, fuera = Math.max(W, H)*0.85;
   var tam = Math.max(1, S/400);
 
-  function volando(destX, destY, retraso){
-    var a = rnd()*Math.PI*2, d = fuera*(.55 + rnd()*.7);
-    return {tx:destX, ty:destY, sx:cx + Math.cos(a)*d, sy:cy + Math.sin(a)*d,
-            r:retraso, g:(1 + rnd()*.7)*tam};
-  }
+  var gk = puntosGecko();
+  var fila = puntosTexto('GECKO GAMES', TIPO, 0.05);
+  var ini  = puntosTexto('GG', TIPO, 0.02);
 
-  /* el gecko se arma de arriba hacia abajo */
-  var ps = puntosGecko().map(function(b){
-    return volando(cx + b[0]*ladoGk, cy + b[1]*ladoGk,
-                   TB.gkIni + (b[1] + .5)*TB.gkEsc + rnd()*140);
-  });
+  /* la fila ocupa el 76% del ancho; las iniciales, el 34% del alto */
+  var altoFila = Math.min(S*0.17, (W*0.76)/fila.ancho);
+  var altoGG   = S*0.42;
 
-  /* una palabra sobre un arco: arriba lee normal, abajo va volteada */
-  function palabra(txt, abajo, ini, esc2){
-    var tx = puntosTexto(txt), LS = S*0.070;
-    var barrido = (tx.ancho*LS)/rTx;
-    if(barrido > 2.0){ LS *= 2.0/barrido; }
-    return tx.p.map(function(b){
-      var ang, rad;
-      if(abajo){ ang = Math.PI/2 - (b[0]*LS)/rTx; rad = rTx + b[1]*LS; }
-      else     { ang = -Math.PI/2 + (b[0]*LS)/rTx; rad = rTx - b[1]*LS; }
-      var av = abajo ? (0.5 - b[0]/tx.ancho) : (b[0]/tx.ancho + 0.5);
-      return volando(cx + rad*Math.cos(ang), cy + rad*Math.sin(ang),
-                     ini + av*esc2 + rnd()*120);
-    });
-  }
-  var pArriba = palabra('GECKO', false, TB.t1, TB.t1Esc);
-  var pAbajo  = palabra('GAMES', true,  TB.t2, TB.t2Esc);
+  /* separacion entre pixeles en cada momento: el cuadrito se dibuja de ese
+     tamano, si no la malla se abre al agrandar (GG es lo mas grande) */
+  var espGk = (2/300)*ladoGk, espFila = fila.paso*altoFila, espGG = ini.paso*altoGG;
+  var solGG = textoSolido('GG', TIPO, 0.02);
 
-  function dibujar(lista, dur, ahora){
-    for(var k = 0; k < lista.length; k++){
-      var p = lista[k], u = (ahora - p.r)/dur;
-      if(u <= 0) continue;
-      if(u > 1) u = 1;
-      var e = salida(u);
-      ctx.globalAlpha = Math.min(1, e*1.6);
-      ctx.fillStyle = u < 1 ? CLARO : VERDE;
-      ctx.fillRect(p.sx + (p.tx - p.sx)*e, p.sy + (p.ty - p.sy)*e, p.g, p.g);
-    }
-    ctx.globalAlpha = 1;
+  var n = Math.max(gk.length, fila.p.length, ini.p.length);
+  var ps = new Array(n);
+  for(var i = 0; i < n; i++){
+    var a = gk[i % gk.length], b = fila.p[i % fila.p.length], c = ini.p[i % ini.p.length];
+    var ang = rnd()*Math.PI*2, d = fuera*(.55 + rnd()*.7);
+    ps[i] = {
+      gx:cx + a[0]*ladoGk, gy:cy + a[1]*ladoGk,       // en el gecko
+      fx:cx + b[0]*altoFila, fy:cy + b[1]*altoFila,   // en GECKO GAMES
+      ix:cx + c[0]*altoGG,  iy:cy + c[1]*altoGG,      // en GG
+      sx:cx + Math.cos(ang)*d, sy:cy + Math.sin(ang)*d,
+      re:TB.entIni + (a[1] + .5)*TB.entEsc + rnd()*140,   // retraso al entrar
+      rt:TB.txIni + (b[0]/Math.max(.001, fila.ancho) + .5)*TB.txEsc + rnd()*110,
+      fase:rnd()*Math.PI*2,
+      g:0.80 + rnd()*0.35
+    };
   }
 
   function pintar(t){
     ctx.clearRect(0, 0, W, H);
-    dibujar(ps, TB.gkDur, t);
-    dibujar(pArriba, TB.t1Dur, t);
-    dibujar(pAbajo,  TB.t2Dur, t);
+    var vib = tramo(t, TB.vibIni, 240) * (1 - tramo(t, TB.colIni - 120, 240));
+    var amp = S*0.011*vib;
+    var uCol = salida(tramo(t, TB.colIni, TB.colDur));
+    var uGG  = salida(tramo(t, TB.ggIni, TB.ggDur));
+    var cuaja = tramo(t, TB.ggIni + TB.ggDur - 150, 420);
+
+    for(var k = 0; k < ps.length; k++){
+      var p = ps[k];
+      var uE = lim((t - p.re)/TB.entDur);
+      if(uE <= 0) continue;
+      var e = salida(uE);
+      var x = p.sx + (p.gx - p.sx)*e, y = p.sy + (p.gy - p.sy)*e;
+      var col = uE < 1 ? CLARO : VERDE;
+
+      /* el gecko se deshace y los mismos pixeles arman la fila */
+      var uT = salida(lim((t - p.rt)/TB.txDur));
+      if(uT > 0){
+        x += (p.fx - x)*uT; y += (p.fy - y)*uT;
+        if(uT < 1) col = CLARO;
+      }
+      if(amp > 0){
+        x += Math.sin(t*0.047 + p.fase)*amp;
+        y += Math.cos(t*0.039 + p.fase*1.7)*amp;
+      }
+      if(uCol > 0){ x += (cx - x)*uCol; y += (cy - y)*uCol; }
+      if(uGG > 0){ x += (p.ix - x)*uGG; y += (p.iy - y)*uGG; }
+
+      var esp = espGk + (espFila - espGk)*uT;
+      esp += (espGG - esp)*uGG;
+      var lado = esp*p.g;
+
+      ctx.globalAlpha = Math.min(1, e*1.6) * (1 - cuaja);
+      ctx.fillStyle = col;
+      ctx.fillRect(x - lado/2, y - lado/2, lado, lado);
+    }
+    ctx.globalAlpha = 1;
+
+    /* al final los pixeles se funden en unas iniciales solidas: una intro
+       tiene que cerrar en un logo limpio, no en una malla de puntos */
+    if(cuaja > 0){
+      var s = solGG.alto ? altoGG/solGG.alto : 1;
+      var aw = solGG.c.width*s, ah = solGG.c.height*s;
+      ctx.save();
+      ctx.globalAlpha = cuaja;
+      ctx.drawImage(solGG.c, cx - aw/2, cy - ah/2, aw, ah);
+      ctx.restore();
+    }
   }
 
   if(tFijo != null){ pintar(tFijo); return; }
@@ -439,6 +525,14 @@ function correr(el, tFijo){
   else enjambre(el, tFijo);
 }
 
+function tipo(t){
+  TIPO = t;
+  document.querySelectorAll('.tipos button').forEach(function(b){
+    b.setAttribute('aria-pressed', b.className === 't-' + t);
+  });
+  correr(document.querySelector('.eB'));
+}
+
 function verAsi(btn, esVideo){
   var pieza = btn.closest('.pieza'), marco = pieza.querySelector('.marco');
   marco.classList.toggle('vid', esVideo);
@@ -449,10 +543,17 @@ function verAsi(btn, esVideo){
   if(esVideo){ v.play().catch(function(){}); } else { v.pause(); }
 }
 
-/* ?captura=A|B&t=<ms>: una escena sola, a pantalla completa y congelada */
+/* ?captura=A|B&t=<ms>[&tipo=russo]: una escena sola, congelada */
 var CAP = new URLSearchParams(location.search);
 
-document.fonts.load('700 60px Mont').then(function(){
+Promise.all([
+  document.fonts.load("700 60px 'Mont'"),
+  document.fonts.load("700 60px 'Chakra Petch'"),
+  document.fonts.load("400 60px 'Russo One'"),
+  document.fonts.load("800 60px 'Saira Condensed'"),
+  document.fonts.load("800 60px 'Orbitron'")
+]).then(function(){
+  if(CAP.get('tipo')) TIPO = CAP.get('tipo');
   var cual = CAP.get('captura');
   if(cual){
     var esc = document.querySelector(cual === 'A' ? '.eA' : '.eB');
