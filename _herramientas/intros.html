@@ -7,7 +7,7 @@
 <title>Intros de Gecko Apps</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Russo+One&family=Saira+Condensed:wght@800&family=Orbitron:wght@800&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Anton&family=Chakra+Petch:wght@700&family=Russo+One&family=Saira+Condensed:wght@800&family=Orbitron:wght@800&display=block">
 <style>
 @font-face{font-family:'Mont';src:url('Montserrat-Bold.ttf') format('truetype');font-weight:700;font-display:block}
 
@@ -55,6 +55,8 @@ button[aria-pressed=true]{background:rgba(53,208,127,.22);border-color:var(--acc
 .tipos{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 .tipos .etq{font-size:12px;color:var(--text-dim);margin-right:3px}
 .tipos button{font-size:12.5px;padding:6px 11px}
+.t-archivo{font-family:'Archivo Black',sans-serif}
+.t-anton{font-family:'Anton',sans-serif}
 .t-chakra{font-family:'Chakra Petch',sans-serif;font-weight:700}
 .t-russo{font-family:'Russo One',sans-serif}
 .t-saira{font-family:'Saira Condensed',sans-serif;font-weight:800}
@@ -95,17 +97,20 @@ body.captura .escena{position:fixed;inset:0;width:100vw;height:100vh;
 
   <!-- B -->
   <div class="pieza">
-    <div class="cab"><span class="num">B</span><span class="tit">Gecko Games · el gecko se desarma</span><span class="dur">5.4 s</span></div>
-    <p class="desc">El enjambre arma el gecko; después el gecko se deshace en píxeles y esos mismos
-       píxeles se reacomodan en GECKO GAMES, en una sola fila. Las letras vibran un momento, colapsan
-       al centro y de ahí salen las iniciales <b>GG</b>.</p>
+    <div class="cab"><span class="num">B</span><span class="tit">Gecko Games · el gecko se desarma</span><span class="dur">4.2 s</span></div>
+    <p class="desc">El enjambre arma el gecko y el gecko <b>se queda quieto un momento</b>; después se
+       encoge, revienta y esos mismos píxeles vuelan de izquierda a derecha hasta formar GECKO GAMES.
+       La fila vibra cada vez más fuerte, se queda helada un instante, colapsa de golpe en el centro
+       y de ahí salen las iniciales <b>GG</b>, que cierran en píxeles: rejilla densa,
+       borde recto, la textura de píxel como parte del logo.</p>
     <div class="tipos">
       <span class="etq">Tipografía:</span>
-      <button class="t-chakra"   aria-pressed="true"  onclick="tipo('chakra')">Chakra Petch</button>
+      <button class="t-archivo"  aria-pressed="true"  onclick="tipo('archivo')">Archivo Black</button>
+      <button class="t-anton"    aria-pressed="false" onclick="tipo('anton')">Anton</button>
       <button class="t-russo"    aria-pressed="false" onclick="tipo('russo')">Russo One</button>
       <button class="t-saira"    aria-pressed="false" onclick="tipo('saira')">Saira Cond.</button>
-      <button class="t-orbitron" aria-pressed="false" onclick="tipo('orbitron')">Orbitron</button>
       <button class="t-mont"     aria-pressed="false" onclick="tipo('mont')">Montserrat</button>
+      <button class="t-chakra"   aria-pressed="false" onclick="tipo('chakra')">Chakra Petch</button>
     </div>
     <div class="marco">
       <div class="escena eB" onclick="correr(this)"><canvas></canvas></div>
@@ -125,13 +130,19 @@ var VERDE = '#35d07f', CLARO = '#a8ffd3';
 var imgGk = new Image(); imgGk.src = '../assets/gecko.png';
 
 var FUENTES = {
+  archivo:  "400 {px}px 'Archivo Black', sans-serif",
+  anton:    "400 {px}px 'Anton', sans-serif",
   chakra:   "700 {px}px 'Chakra Petch', sans-serif",
   russo:    "400 {px}px 'Russo One', sans-serif",
   saira:    "800 {px}px 'Saira Condensed', sans-serif",
   orbitron: "800 {px}px 'Orbitron', sans-serif",
   mont:     "700 {px}px 'Mont', sans-serif"
 };
-var TIPO = 'chakra';
+/* Las GG no son dos letras sueltas: van con tracking NEGATIVO para que los dos
+   trazos se enganchen y el par lea como una sola silueta, que es lo que hace
+   que un monograma parezca marca y no texto. Cada cara necesita lo suyo. */
+var TRACK_GG = {archivo:-.075, anton:-.005, russo:-.05, saira:-.02, orbitron:0, mont:0, chakra:0};
+var TIPO = 'archivo';
 
 /* Azar con semilla fija: el enjambre tiene que salir IGUAL en cada pasada, o
    la captura cuadro a cuadro (un Edge por cuadro) daria un hormiguero. */
@@ -142,6 +153,19 @@ function lim(u){ return u < 0 ? 0 : u > 1 ? 1 : u; }
 function salida(u){ return 1 - Math.pow(1 - u, 3); }
 function tramo(t, ini, dur){ return lim((t - ini) / dur); }
 function golpe(u){ var c = 2.70158; return 1 + c*Math.pow(u-1,3) + 1.70158*Math.pow(u-1,2); }
+/* Un easing distinto por gesto: llegada larga, carga que acelera, vuelo
+   mecanico de ida y vuelta, y un colapso que arranca lento y termina brutal. */
+function llegada(u){ return 1 - Math.pow(1 - u, 5); }       // easeOutQuint
+function carga(u){ return u*u; }                            // easeInQuad
+function vuelo(u){ return u < .5 ? 4*u*u*u : 1 - Math.pow(-2*u + 2, 3)/2; }
+function implosion(u){ return u*u; }                        // easeInQuad
+/* claro -> verde, segun lo asentada que este la particula */
+function mez(u){
+  u = lim(Math.round(u*12)/12);
+  return 'rgb(' + Math.round(168 + (53 - 168)*u) + ',' +
+                  Math.round(255 + (208 - 255)*u) + ',' +
+                  Math.round(211 + (127 - 211)*u) + ')';
+}
 
 /* ---------- el gecko, ya tenido de verde ---------- */
 var cacheTinte = {};
@@ -178,8 +202,9 @@ function puntosGecko(){
    Devuelve {p, ancho}: p en unidades donde 1 = alto de la mayuscula, y
    centrado por la TINTA, no por la caja del tipo. */
 var cacheTx = {};
-function puntosTexto(txt, tipo, espaciado){
-  var clave = txt + '|' + tipo + '|' + espaciado;
+function puntosTexto(txt, tipo, espaciado, pas){
+  pas = pas || 2;
+  var clave = txt + '|' + tipo + '|' + espaciado + '|' + pas;
   if(cacheTx[clave]) return cacheTx[clave];
   var F = 64, fuente = FUENTES[tipo].replace('{px}', F);
   var c = document.createElement('canvas'), x = c.getContext('2d');
@@ -194,8 +219,8 @@ function puntosTexto(txt, tipo, espaciado){
   x.fillText(txt, F, c.height/2);
   var d = x.getImageData(0, 0, c.width, c.height).data, p = [];
   var min = 1e9, max = -1e9, arr = 1e9, aba = -1e9;
-  for(var y = 0; y < c.height; y += 2){
-    for(var i = 0; i < c.width; i += 2){
+  for(var y = 0; y < c.height; y += pas){
+    for(var i = 0; i < c.width; i += pas){
       if(d[(y*c.width + i)*4 + 3] > 128){
         p.push([i, y]);
         if(i < min) min = i;
@@ -205,46 +230,25 @@ function puntosTexto(txt, tipo, espaciado){
       }
     }
   }
+  /* a que LETRA pertenece cada punto: columnas con tinta seguidas son un
+     glifo, un hueco las separa. Asi la vibracion mueve letras enteras y no
+     parte ninguna en dos, que es lo que pasaba repartiendo en 11 bloques. */
+  var hay = {}, xs = [];
+  for(var k = 0; k < p.length; k++){ var cxx = p[k][0]; if(!hay[cxx]){ hay[cxx] = 1; xs.push(cxx); } }
+  xs.sort(function(u, v){ return u - v; });
+  var blq = {}, nb = 0;
+  for(var k = 0; k < xs.length; k++){
+    if(k > 0 && xs[k] - xs[k-1] > pas*1.5) nb++;
+    blq[xs[k]] = nb;
+  }
   var mx = (min + max)/2, my = (arr + aba)/2, alto = (aba - arr) || F;
   for(var k = 0; k < p.length; k++){
-    p[k] = [(p[k][0] - mx)/alto, (p[k][1] - my)/alto];
+    p[k] = [(p[k][0] - mx)/alto, (p[k][1] - my)/alto, blq[p[k][0]]];
   }
   /* paso = separacion entre muestras, en las mismas unidades que p:
      con eso el pixel se dibuja del tamano del hueco y la malla no se abre */
-  cacheTx[clave] = {p:p, ancho:(max - min)/alto, paso:2/alto, alto:alto};
+  cacheTx[clave] = {p:p, ancho:(max - min)/alto, paso:pas/alto, alto:alto};
   return cacheTx[clave];
-}
-
-/* ---------- el mismo texto, pero macizo y recortado a su tinta ----------
-   Sirve para cerrar la intro en un logo limpio en vez de en puntos. */
-var cacheSol = {};
-function textoSolido(txt, tipo, espaciado){
-  var clave = txt + '|' + tipo + '|' + espaciado;
-  if(cacheSol[clave]) return cacheSol[clave];
-  var F = 220, fuente = FUENTES[tipo].replace('{px}', F);
-  var c = document.createElement('canvas'), x = c.getContext('2d');
-  x.font = fuente; x.letterSpacing = (F*espaciado) + 'px';
-  c.width = Math.ceil(x.measureText(txt).width) + F*2;
-  c.height = F*2.4;
-  x = c.getContext('2d');
-  x.font = fuente; x.letterSpacing = (F*espaciado) + 'px';
-  x.textBaseline = 'middle'; x.fillStyle = VERDE;
-  x.fillText(txt, F, c.height/2);
-  var d = x.getImageData(0, 0, c.width, c.height).data;
-  var min = 1e9, max = -1e9, arr = 1e9, aba = -1e9;
-  for(var y = 0; y < c.height; y++){
-    for(var i = 0; i < c.width; i++){
-      if(d[(y*c.width + i)*4 + 3] > 20){
-        if(i < min) min = i; if(i > max) max = i;
-        if(y < arr) arr = y; if(y > aba) aba = y;
-      }
-    }
-  }
-  var w = max - min + 1, h = aba - arr + 1;
-  var r = document.createElement('canvas'); r.width = w; r.height = h;
-  r.getContext('2d').drawImage(c, min, arr, w, h, 0, 0, w, h);
-  cacheSol[clave] = {c:r, alto:h};
-  return cacheSol[clave];
 }
 
 /* ===================================================================
@@ -405,12 +409,22 @@ function cinetica(esc, tFijo){
    B · GECKO GAMES — el gecko se desarma en las letras, vibran,
    colapsan al centro y salen las iniciales
    =================================================================== */
-var TB = {entIni:0, entDur:1100, entEsc:620,     // el enjambre arma el gecko
-          txIni:1750, txDur:1050, txEsc:520,     // se desarma y forma GECKO GAMES
-          vibIni:3050, vibDur:760,               // vibran
-          colIni:3810, colDur:380,               // colapsan al centro
-          ggIni:4150, ggDur:700,                 // salen las iniciales
-          fin:5400};
+/* Las fases SE PISAN a proposito: la unica pausa de toda la pieza es la del
+   gecko quieto (1180-1440) y la helada antes del golpe (3000-3060). Todo lo
+   demas encadena con la siguiente antes de terminar. */
+var TB = {entIni:0,    entDur:880,  entEsc:230,   // el enjambre arma el gecko (~1180)
+          quietoGk:1180,                          // el gecko se queda QUIETO
+          antIni:1440, antDur:160,                // se encoge: la carga
+          rotIni:1560, rotDur:520,  rotEsc:480,   // revienta y vuela a la fila (~2620)
+          vibIni:2560, vibDur:440,                // la vibracion SUBE
+          heladaIni:3000,                         // y se corta en seco
+          colIni:3060, colDur:230,  colEsc:110,   // succion: extremos primero
+          ggIni:3370,  ggDur:600,                 // las iniciales brotan del punto
+          fin:4300};
+/* el pellizco: entre que el ultimo pixel llega al centro y que las GG
+   empiezan a salir hay un instante con toda la masa comprimida en un punto.
+   Sin el, el colapso y la salida se pegaban y se leian como un corte. */
+TB.colFin = TB.colIni + TB.colEsc + TB.colDur;
 
 function enjambre(esc, tFijo){
   var cv = esc.querySelector('canvas'), ctx = cv.getContext('2d');
@@ -428,85 +442,138 @@ function enjambre(esc, tFijo){
   var ladoGk = S*0.52, fuera = Math.max(W, H)*0.85;
   var tam = Math.max(1, S/400);
 
+  var trGG = TRACK_GG[TIPO] != null ? TRACK_GG[TIPO] : 0;
   var gk = puntosGecko();
   var fila = puntosTexto('GECKO GAMES', TIPO, 0.05);
-  var ini  = puntosTexto('GG', TIPO, 0.02);
+  /* Las GG cierran la intro EN PIXELES, y son la etapa mas grande de todas:
+     se muestrean al doble de resolucion para que la rejilla no se abra. */
+  var ini  = puntosTexto('GG', TIPO, trGG, 1);
 
-  /* la fila ocupa el 76% del ancho; las iniciales, el 34% del alto */
+  /* la fila ocupa el 76% del ancho; las iniciales, el 40% del alto */
   var altoFila = Math.min(S*0.17, (W*0.76)/fila.ancho);
-  var altoGG   = S*0.42;
+  var altoGG   = S*0.40;
 
   /* separacion entre pixeles en cada momento: el cuadrito se dibuja de ese
      tamano, si no la malla se abre al agrandar (GG es lo mas grande) */
   var espGk = (2/300)*ladoGk, espFila = fila.paso*altoFila, espGG = ini.paso*altoGG;
-  var solGG = textoSolido('GG', TIPO, 0.02);
 
   var n = Math.max(gk.length, fila.p.length, ini.p.length);
   var ps = new Array(n);
   for(var i = 0; i < n; i++){
     var a = gk[i % gk.length], b = fila.p[i % fila.p.length], c = ini.p[i % ini.p.length];
-    var ang = rnd()*Math.PI*2, d = fuera*(.55 + rnd()*.7);
+    var ang = rnd()*Math.PI*2, d = fuera*(.62 + rnd()*.30);
+    /* el gecko se arma DESDE DENTRO: primero el nucleo, al final las puntas.
+       Escalonar por distancia al centro se lee como que la figura crece; por
+       altura (lo de antes) solo se leia como un barrido de arriba abajo. */
+    var rad = Math.min(1, Math.hypot(a[0], a[1])/0.5);
+    /* El retroceso al romperse va EN CONTRA de adonde tiene que ir la
+       particula (anticipacion), con una pizca de abanico radial para que no
+       sea un bloque. En abanico puro el gecko se deshacia en niebla. */
+    var h = Math.hypot(a[0], a[1]) || 1;
+    var tx = (b[0]*altoFila) - (a[0]*ladoGk), ty = (b[1]*altoFila) - (a[1]*ladoGk);
+    var th = Math.hypot(tx, ty) || 1;
+    var kx = -0.72*tx/th + 0.28*a[0]/h, ky = -0.72*ty/th + 0.28*a[1]/h;
+
     ps[i] = {
       gx:cx + a[0]*ladoGk, gy:cy + a[1]*ladoGk,       // en el gecko
       fx:cx + b[0]*altoFila, fy:cy + b[1]*altoFila,   // en GECKO GAMES
       ix:cx + c[0]*altoGG,  iy:cy + c[1]*altoGG,      // en GG
       sx:cx + Math.cos(ang)*d, sy:cy + Math.sin(ang)*d,
-      re:TB.entIni + (a[1] + .5)*TB.entEsc + rnd()*140,   // retraso al entrar
-      rt:TB.txIni + (b[0]/Math.max(.001, fila.ancho) + .5)*TB.txEsc + rnd()*110,
-      fase:rnd()*Math.PI*2,
+      arco:(rnd() - .5)*0.26,                            // curvatura de la entrada
+      re:TB.entIni + rad*TB.entEsc + rnd()*70,           // retraso al entrar
+      /* el desarme barre de izquierda a derecha segun DONDE acaba la particula:
+         se ve romperse el gecko en el mismo orden en que se lee la fila */
+      rt:TB.rotIni + (b[0]/Math.max(.001, fila.ancho) + .5)*TB.rotEsc + rnd()*80,
+      kx:kx, ky:ky, pat:S*0.050*(.6 + rnd()*.8),         // retroceso al estallar
+      /* una fase por LETRA: cada glifo tiembla entero y desacompasado del
+         de al lado, que es lo que se lee como tension. Por particula el
+         glifo se desintegraba; con una onda continua no se leia nada. */
+      fase:b[2]*2.4,
+      /* los pixeles del borde de la fila se van primero: la succion se ve
+         como que la palabra se traga desde las puntas, no como un escalado */
+      cr:(1 - Math.min(1, Math.abs(b[0])/Math.max(.001, fila.ancho/2)))*TB.colEsc,
       g:0.80 + rnd()*0.35
     };
   }
 
   function pintar(t){
     ctx.clearRect(0, 0, W, H);
-    var vib = tramo(t, TB.vibIni, 240) * (1 - tramo(t, TB.colIni - 120, 240));
-    var amp = S*0.011*vib;
-    var uCol = salida(tramo(t, TB.colIni, TB.colDur));
-    var uGG  = salida(tramo(t, TB.ggIni, TB.ggDur));
-    var cuaja = tramo(t, TB.ggIni + TB.ggDur - 150, 420);
+
+    /* la carga: el gecko se encoge un pelo justo antes de reventar */
+    var comp = 1 - 0.07*carga(tramo(t, TB.antIni, TB.antDur));
+    /* la vibracion sube en amplitud Y en frecuencia, y se corta EN SECO */
+    var uV = tramo(t, TB.vibIni, TB.vibDur);
+    var amp = t < TB.heladaIni ? S*0.0145*Math.pow(uV, 1.5) : 0;
+    var frec = 0.026 + 0.080*uV;
+    var rGG  = tramo(t, TB.ggIni, TB.ggDur);
+    var uGG  = rGG > 0 ? golpe(Math.pow(rGG, 1.5)) : 0;  // brota lento y se pasa un pelo
 
     for(var k = 0; k < ps.length; k++){
       var p = ps[k];
       var uE = lim((t - p.re)/TB.entDur);
       if(uE <= 0) continue;
-      var e = salida(uE);
-      var x = p.sx + (p.gx - p.sx)*e, y = p.sy + (p.gy - p.sy)*e;
-      var col = uE < 1 ? CLARO : VERDE;
+      var e = llegada(uE);
+      /* entrada en arco: un desvio perpendicular que se cierra al aterrizar.
+         En linea recta todas las particulas convergian como un embudo. */
+      var dx = p.gx - p.sx, dy = p.gy - p.sy, arc = Math.sin(Math.PI*e)*p.arco;
+      var x = p.sx + dx*e - dy*arc, y = p.sy + dy*e + dx*arc;
+      var est = uE;                                      // 0 = en vuelo, 1 = posada
 
-      /* el gecko se deshace y los mismos pixeles arman la fila */
-      var uT = salida(lim((t - p.rt)/TB.txDur));
+      if(comp !== 1){ x = cx + (x - cx)*comp; y = cy + (y - cy)*comp; }
+
+      /* estalla y los MISMOS pixeles arman la fila: primero una patada hacia
+         afuera (eso es lo que se lee como desarme) y luego el vuelo al hueco */
+      var uT = lim((t - p.rt)/TB.rotDur);
       if(uT > 0){
-        x += (p.fx - x)*uT; y += (p.fy - y)*uT;
-        if(uT < 1) col = CLARO;
+        /* primero la patada hacia afuera (eso es lo que se lee como
+           desarme), y solo despues arranca el vuelo al hueco de la letra */
+        var f = vuelo(lim((uT - 0.18)/0.82));
+        var pat = p.pat*Math.sin(Math.PI*lim(uT/0.36));
+        x += (p.fx - x)*f + p.kx*pat;
+        y += (p.fy - y)*f + p.ky*pat;
+        est = uT;
       }
       if(amp > 0){
-        x += Math.sin(t*0.047 + p.fase)*amp;
-        y += Math.cos(t*0.039 + p.fase*1.7)*amp;
+        x += Math.sin(t*frec + p.fase)*amp;
+        y += Math.cos(t*frec*0.83 + p.fase*1.7)*amp;
       }
-      if(uCol > 0){ x += (cx - x)*uCol; y += (cy - y)*uCol; }
-      if(uGG > 0){ x += (p.ix - x)*uGG; y += (p.iy - y)*uGG; }
+      /* la succion: retraso propio (extremos primero) y arrastre en espiral */
+      var uCol = implosion(lim((t - TB.colIni - p.cr)/TB.colDur));
+      if(uCol > 0){
+        var ex = x - cx, ey = y - cy, gir = 0.28*uCol;
+        var co = Math.cos(gir), si = Math.sin(gir);
+        x = cx + (ex*co - ey*si)*(1 - uCol);
+        y = cy + (ex*si + ey*co)*(1 - uCol);
+        est = Math.min(est, 1 - uCol*0.8);
+      }
+      if(uGG > 0){ x += (p.ix - x)*uGG; y += (p.iy - y)*uGG; est = lim(rGG*2.0); }
 
-      var esp = espGk + (espFila - espGk)*uT;
-      esp += (espGG - esp)*uGG;
-      var lado = esp*p.g;
+      var esp = espGk + (espFila - espGk)*lim(uT > 0 ? vuelo(lim((uT - 0.18)/0.82)) : 0);
+      esp += (espGG - esp)*lim(uGG);
+      /* al llegar a las GG el tamano al azar se va a 1: todos los cuadritos
+         miden lo mismo que la rejilla y el borde sale recto, no dentado */
+      var gq = p.g + (0.94 - p.g)*lim(uGG);
+      var lado = esp*gq*(1 + 0.9*(uT > 0 ? Math.sin(Math.PI*lim(uT/0.36)) : 0) + 1.7*uCol);
 
-      ctx.globalAlpha = Math.min(1, e*1.6) * (1 - cuaja);
-      ctx.fillStyle = col;
+      ctx.globalAlpha = Math.min(1, e*1.6);
+      ctx.fillStyle = mez(est);
       ctx.fillRect(x - lado/2, y - lado/2, lado, lado);
     }
     ctx.globalAlpha = 1;
 
-    /* al final los pixeles se funden en unas iniciales solidas: una intro
-       tiene que cerrar en un logo limpio, no en una malla de puntos */
-    if(cuaja > 0){
-      var s = solGG.alto ? altoGG/solGG.alto : 1;
-      var aw = solGG.c.width*s, ah = solGG.c.height*s;
-      ctx.save();
-      ctx.globalAlpha = cuaja;
-      ctx.drawImage(solGG.c, cx - aw/2, cy - ah/2, aw, ah);
-      ctx.restore();
+    /* el acento: toda la masa cabe en un punto y suelta un destello. Sin el,
+       el colapso se leia como un parpadeo a negro de un solo cuadro. */
+    var fl = tramo(t, TB.colFin - 50, 50) * (1 - tramo(t, TB.colFin + 20, 90));
+    if(fl > 0.004){
+      var rF = S*0.085*(0.40 + fl);
+      var gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, rF);
+      gr.addColorStop(0, 'rgba(168,255,211,' + (fl*0.70) + ')');
+      gr.addColorStop(.35, 'rgba(53,208,127,' + (fl*0.40) + ')');
+      gr.addColorStop(1, 'rgba(53,208,127,0)');
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.arc(cx, cy, rF, 0, Math.PI*2); ctx.fill();
     }
+
   }
 
   if(tFijo != null){ pintar(tFijo); return; }
@@ -548,6 +615,8 @@ var CAP = new URLSearchParams(location.search);
 
 Promise.all([
   document.fonts.load("700 60px 'Mont'"),
+  document.fonts.load("400 60px 'Archivo Black'"),
+  document.fonts.load("400 60px 'Anton'"),
   document.fonts.load("700 60px 'Chakra Petch'"),
   document.fonts.load("400 60px 'Russo One'"),
   document.fonts.load("800 60px 'Saira Condensed'"),
