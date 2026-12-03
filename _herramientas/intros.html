@@ -7,7 +7,7 @@
 <title>Intros de Gecko Apps</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:wght@700&family=Barlow+Condensed:wght@800&family=Bebas+Neue&family=Big+Shoulders+Display:wght@800&family=Fjalla+One&family=Oswald:wght@700&family=Saira+Condensed:wght@800&family=Russo+One&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Damion&family=Kaushan+Script&family=Oswald:wght@700&family=Pacifico&family=Permanent+Marker&family=Sriracha&family=Yellowtail&display=block">
 <style>
 @font-face{font-family:'Mont';src:url('Montserrat-Bold.ttf') format('truetype');font-weight:700;font-display:block}
 
@@ -55,15 +55,14 @@ button[aria-pressed=true]{background:rgba(53,208,127,.22);border-color:var(--acc
 .tipos{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 .tipos .etq{font-size:12px;color:var(--text-dim);margin-right:3px}
 .tipos button{font-size:12.5px;padding:6px 11px}
-.t-anton{font-family:'Anton',sans-serif}
-.t-barlow{font-family:'Barlow Condensed',sans-serif;font-weight:800}
-.t-bebas{font-family:'Bebas Neue',sans-serif}
-.t-fjalla{font-family:'Fjalla One',sans-serif}
-.t-hombros{font-family:'Big Shoulders Display',sans-serif;font-weight:800}
-.t-narrow{font-family:'Archivo Narrow',sans-serif;font-weight:700}
+.t-kaushan{font-family:'Kaushan Script',cursive}
+.t-damion{font-family:'Damion',cursive}
+.t-yellow{font-family:'Yellowtail',cursive}
+.t-sriracha{font-family:'Sriracha',cursive}
+.t-caveat{font-family:'Caveat Brush',cursive}
+.t-marker{font-family:'Permanent Marker',cursive}
+.t-pacifico{font-family:'Pacifico',cursive}
 .t-oswald{font-family:'Oswald',sans-serif;font-weight:700}
-.t-saira{font-family:'Saira Condensed',sans-serif;font-weight:800}
-.t-russo{font-family:'Russo One',sans-serif}
 .t-mont{font-family:'Mont',sans-serif;font-weight:700}
 
 /* Modo captura: ?captura=A|B&t=1234 deja una sola escena a pantalla completa y
@@ -102,21 +101,22 @@ body.captura .escena{position:fixed;inset:0;width:100vw;height:100vh;
   <div class="pieza">
     <div class="cab"><span class="num">B</span><span class="tit">Gecko Games · el gecko se desarma</span><span class="dur">4.25 s</span></div>
     <p class="desc">El enjambre arma el gecko y el gecko <b>se queda quieto un momento</b>; después se
-       encoge, revienta y esos mismos píxeles vuelan hasta formar GECKO GAMES: <b>las dos palabras
-       a la vez</b>, cada una con su propio barrido de izquierda a derecha. La fila se queda quieta,
+       encoge, revienta y esos mismos píxeles vuelan hasta formar <b>Gecko Games</b>: las dos palabras
+       a la vez, cada una con su propio barrido de izquierda a derecha. La fila se queda quieta,
        se encoge y el centro se la traga en espiral; de ese punto brotan las iniciales <b>GG</b>,
-       que cierran en píxeles: rejilla densa, borde recto, la textura de píxel como parte del logo.</p>
+       que cierran en píxeles: rejilla densa, borde recto, la textura de píxel como parte del logo.
+       Con una cara de <b>pincel</b> la fila va en caja mixta y más grande, porque en versalitas una
+       cursiva se lee mal y con el tope de las de palo el trazo fino no sobrevivía a la rejilla.</p>
     <div class="tipos">
       <span class="etq">Tipografía:</span>
-      <button class="t-oswald"   aria-pressed="true"  onclick="tipo('oswald')">Oswald</button>
-      <button class="t-fjalla"   aria-pressed="false" onclick="tipo('fjalla')">Fjalla One</button>
-      <button class="t-barlow"   aria-pressed="false" onclick="tipo('barlow')">Barlow Cond.</button>
-      <button class="t-saira"    aria-pressed="false" onclick="tipo('saira')">Saira Cond.</button>
-      <button class="t-narrow"   aria-pressed="false" onclick="tipo('narrow')">Archivo Narrow</button>
-      <button class="t-bebas"    aria-pressed="false" onclick="tipo('bebas')">Bebas Neue</button>
-      <button class="t-hombros"  aria-pressed="false" onclick="tipo('hombros')">Big Shoulders</button>
-      <button class="t-anton"    aria-pressed="false" onclick="tipo('anton')">Anton</button>
-      <button class="t-russo"    aria-pressed="false" onclick="tipo('russo')">Russo One</button>
+      <button class="t-kaushan"  aria-pressed="true"  onclick="tipo('kaushan')">Kaushan Script</button>
+      <button class="t-damion"   aria-pressed="false" onclick="tipo('damion')">Damion</button>
+      <button class="t-yellow"   aria-pressed="false" onclick="tipo('yellow')">Yellowtail</button>
+      <button class="t-sriracha" aria-pressed="false" onclick="tipo('sriracha')">Sriracha</button>
+      <button class="t-caveat"   aria-pressed="false" onclick="tipo('caveat')">Caveat Brush</button>
+      <button class="t-marker"   aria-pressed="false" onclick="tipo('marker')">Permanent Marker</button>
+      <button class="t-pacifico" aria-pressed="false" onclick="tipo('pacifico')">Pacifico</button>
+      <button class="t-oswald"   aria-pressed="false" onclick="tipo('oswald')">Oswald (palo)</button>
       <button class="t-mont"     aria-pressed="false" onclick="tipo('mont')">Montserrat</button>
     </div>
     <div class="marco">
@@ -137,22 +137,26 @@ var VERDE = '#35d07f', CLARO = '#a8ffd3';
 var imgGk = new Image(); imgGk.src = '../assets/gecko.png';
 
 var FUENTES = {
-  anton:    "400 {px}px 'Anton', sans-serif",
-  barlow:   "800 {px}px 'Barlow Condensed', sans-serif",
-  bebas:    "400 {px}px 'Bebas Neue', sans-serif",
-  fjalla:   "400 {px}px 'Fjalla One', sans-serif",
-  hombros:  "800 {px}px 'Big Shoulders Display', sans-serif",
-  narrow:   "700 {px}px 'Archivo Narrow', sans-serif",
   oswald:   "700 {px}px 'Oswald', sans-serif",
-  saira:    "800 {px}px 'Saira Condensed', sans-serif",
-  russo:    "400 {px}px 'Russo One', sans-serif",
+  kaushan:  "400 {px}px 'Kaushan Script', cursive",
+  damion:   "400 {px}px 'Damion', cursive",
+  yellow:   "400 {px}px 'Yellowtail', cursive",
+  caveat:   "400 {px}px 'Caveat Brush', cursive",
+  sriracha: "400 {px}px 'Sriracha', cursive",
+  marker:   "400 {px}px 'Permanent Marker', cursive",
+  pacifico: "400 {px}px 'Pacifico', cursive",
   mont:     "700 {px}px 'Mont', sans-serif"
 };
+/* Las caras de pincel son CURSIVAS: en versalitas se leen mal y no se
+   parecen en nada a la referencia, asi que la fila va en caja mixta. */
+var ESCRITA = {kaushan:1, damion:1, yellow:1, caveat:1,
+               sriracha:1, marker:1, pacifico:1};
 /* Las GG no son dos letras sueltas: van con tracking NEGATIVO para que los dos
    trazos se enganchen y el par lea como una sola silueta, que es lo que hace
    que un monograma parezca marca y no texto. Cada cara necesita lo suyo. */
-var TRACK_GG = {anton:0, barlow:0, bebas:0, fjalla:0, hombros:0, narrow:0, oswald:-.03, saira:0, russo:-.05, mont:0};
-var TIPO = 'oswald';
+var TRACK_GG = {oswald:-.03, mont:0, kaushan:-.05, damion:-.04,
+                yellow:-.02, sriracha:-.04, caveat:-.04, marker:0, pacifico:-.04};
+var TIPO = 'kaushan';
 
 /* Azar con semilla fija: el enjambre tiene que salir IGUAL en cada pasada, o
    la captura cuadro a cuadro (un Edge por cuadro) daria un hormiguero. */
@@ -240,20 +244,15 @@ function puntosTexto(txt, tipo, espaciado, pas){
       }
     }
   }
-  /* a que LETRA pertenece cada punto: columnas con tinta seguidas son un
-     glifo, un hueco las separa. Asi la vibracion mueve letras enteras y no
-     parte ninguna en dos, que es lo que pasaba repartiendo en 11 bloques. */
+  /* a que PALABRA pertenece cada punto. Las columnas con tinta seguidas
+     forman trazos; el hueco del espacio los separa en palabras. */
   var hay = {}, xs = [];
   for(var k = 0; k < p.length; k++){ var cxx = p[k][0]; if(!hay[cxx]){ hay[cxx] = 1; xs.push(cxx); } }
   xs.sort(function(u, v){ return u - v; });
-  var blq = {}, nb = 0;
-  for(var k = 0; k < xs.length; k++){
-    if(k > 0 && xs[k] - xs[k-1] > pas*1.5) nb++;
-    blq[xs[k]] = nb;
-  }
-  /* y a que PALABRA: el hueco del espacio es con diferencia el mas ancho,
-     asi que se mide contra el mayor en vez de contra un umbral fijo, que
-     dependeria del tracking y de la cara. */
+  /* el hueco del espacio es con diferencia el mas ancho, asi que se mide
+     contra el mayor en vez de contra un umbral fijo, que dependeria del
+     tracking y de la cara. Con una cursiva las LETRAS van pegadas pero las
+     palabras no, asi que esto sigue dando 2 (comprobado en las 10 caras). */
   var mayor = 0;
   for(var k = 1; k < xs.length; k++){ var h2 = xs[k] - xs[k-1]; if(h2 > mayor) mayor = h2; }
   var pal = {}, np = 0;
@@ -263,7 +262,7 @@ function puntosTexto(txt, tipo, espaciado, pas){
   }
   var mx = (min + max)/2, my = (arr + aba)/2, alto = (aba - arr) || F;
   for(var k = 0; k < p.length; k++){
-    p[k] = [(p[k][0] - mx)/alto, (p[k][1] - my)/alto, blq[p[k][0]], pal[p[k][0]]];
+    p[k] = [(p[k][0] - mx)/alto, (p[k][1] - my)/alto, pal[p[k][0]]];
   }
   /* paso = separacion entre muestras, en las mismas unidades que p:
      con eso el pixel se dibuja del tamano del hueco y la malla no se abre */
@@ -465,16 +464,23 @@ function enjambre(esc, tFijo){
   var ladoGk = S*0.52, fuera = Math.max(W, H)*0.85;
   var tam = Math.max(1, S/400);
 
+  var esCur = !!ESCRITA[TIPO];
   var trGG = TRACK_GG[TIPO] != null ? TRACK_GG[TIPO] : 0;
   var gk = puntosGecko();
-  var fila = puntosTexto('GECKO GAMES', TIPO, 0.05);
+  var TXT = ESCRITA[TIPO] ? 'Gecko Games' : 'GECKO GAMES';
+  var fila = puntosTexto(TXT, TIPO, ESCRITA[TIPO] ? 0 : 0.05);
   /* Las GG cierran la intro EN PIXELES, y son la etapa mas grande de todas:
      se muestrean al doble de resolucion para que la rejilla no se abra. */
   var ini  = puntosTexto('GG', TIPO, trGG, 1);
 
-  /* la fila ocupa el 76% del ancho; las iniciales, el 30% del alto */
-  var altoFila = Math.min(S*0.17, (W*0.76)/fila.ancho);
-  var altoGG   = S*0.30;
+  /* La fila ocupa a lo ancho el 76% (palo) u 82% (cursiva). El tope de alto
+     sube de 0.17 a 0.30 con una cursiva porque ahi el alto medido va de la
+     ascendente a la descendente: con el tope de palo la altura de x
+     quedaba diminuta y el trazo fino no sobrevivia a la rejilla. */
+  var altoFila = Math.min(S*(esCur ? 0.30 : 0.17), (W*(esCur ? 0.82 : 0.76))/fila.ancho);
+  /* el monograma tambien se topa a lo ancho: hay caras muy anchas en el
+     selector (Permanent Marker) y sin tope se saldrian del cuadro */
+  var altoGG   = Math.min(S*(esCur ? 0.38 : 0.30), (W*0.58)/ini.ancho);
 
   /* separacion entre pixeles en cada momento: el cuadrito se dibuja de ese
      tamano, si no la malla se abre al agrandar (GG es lo mas grande) */
@@ -486,7 +492,7 @@ function enjambre(esc, tFijo){
      izquierda a derecha, que es lo que hacia legible el desarme. */
   var pMin = [], pMax = [];
   for(var i = 0; i < fila.p.length; i++){
-    var w = fila.p[i][3], v = fila.p[i][0];
+    var w = fila.p[i][2], v = fila.p[i][0];
     if(pMin[w] == null || v < pMin[w]) pMin[w] = v;
     if(pMax[w] == null || v > pMax[w]) pMax[w] = v;
   }
@@ -507,7 +513,7 @@ function enjambre(esc, tFijo){
     var tx = (b[0]*altoFila) - (a[0]*ladoGk), ty = (b[1]*altoFila) - (a[1]*ladoGk);
     var th = Math.hypot(tx, ty) || 1;
     var kx = -0.72*tx/th + 0.28*a[0]/h, ky = -0.72*ty/th + 0.28*a[1]/h;
-    var wp = b[3], anchoPal = pMax[wp] - pMin[wp];
+    var wp = b[2], anchoPal = pMax[wp] - pMin[wp];
     var ordenPal = anchoPal > 0.001 ? (b[0] - pMin[wp])/anchoPal : 0;
 
     ps[i] = {
@@ -648,15 +654,14 @@ var CAP = new URLSearchParams(location.search);
 
 Promise.all([
   document.fonts.load("700 60px 'Mont'"),
-  document.fonts.load("400 60px 'Anton'"),
-  document.fonts.load("800 60px 'Barlow Condensed'"),
-  document.fonts.load("400 60px 'Bebas Neue'"),
-  document.fonts.load("400 60px 'Fjalla One'"),
-  document.fonts.load("800 60px 'Big Shoulders Display'"),
-  document.fonts.load("700 60px 'Archivo Narrow'"),
   document.fonts.load("700 60px 'Oswald'"),
-  document.fonts.load("800 60px 'Saira Condensed'"),
-  document.fonts.load("400 60px 'Russo One'")
+  document.fonts.load("400 60px 'Kaushan Script'"),
+  document.fonts.load("400 60px 'Damion'"),
+  document.fonts.load("400 60px 'Yellowtail'"),
+  document.fonts.load("400 60px 'Caveat Brush'"),
+  document.fonts.load("400 60px 'Sriracha'"),
+  document.fonts.load("400 60px 'Permanent Marker'"),
+  document.fonts.load("400 60px 'Pacifico'")
 ]).then(function(){
   if(CAP.get('tipo')) TIPO = CAP.get('tipo');
   var cual = CAP.get('captura');
