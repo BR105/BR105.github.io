@@ -7,7 +7,7 @@
 <title>Intros de Gecko Apps</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Damion&family=Kaushan+Script&family=Oswald:wght@700&family=Pacifico&family=Permanent+Marker&family=Sriracha&family=Yellowtail&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Jersey+15&family=Press+Start+2P&family=Mr+Dafoe&family=Kolker+Brush&family=Damion&family=Caveat+Brush&family=Permanent+Marker&family=Saira:ital,wght@1,800&family=Exo+2:ital,wght@1,900&family=Quantico:ital,wght@1,700&family=Rajdhani:wght@700&family=Squada+One&family=Tomorrow:ital,wght@1,700&family=Kaushan+Script&family=Oswald:wght@700&display=block">
 <style>
 @font-face{font-family:'Mont';src:url('Montserrat-Bold.ttf') format('truetype');font-weight:700;font-display:block}
 
@@ -55,15 +55,26 @@ button[aria-pressed=true]{background:rgba(53,208,127,.22);border-color:var(--acc
 .tipos{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 .tipos .etq{font-size:12px;color:var(--text-dim);margin-right:3px}
 .tipos button{font-size:12.5px;padding:6px 11px}
-.t-kaushan{font-family:'Kaushan Script',cursive}
-.t-damion{font-family:'Damion',cursive}
-.t-yellow{font-family:'Yellowtail',cursive}
-.t-sriracha{font-family:'Sriracha',cursive}
-.t-caveat{font-family:'Caveat Brush',cursive}
-.t-marker{font-family:'Permanent Marker',cursive}
-.t-pacifico{font-family:'Pacifico',cursive}
-.t-oswald{font-family:'Oswald',sans-serif;font-weight:700}
-.t-mont{font-family:'Mont',sans-serif;font-weight:700}
+.t-jersey20{font-family:'Jersey 20'}
+.t-jersey15{font-family:'Jersey 15'}
+.t-press{font-family:'Press Start 2P';font-size:10px}
+.t-su{font-family:'Kolker Brush'}
+.t-ref{font-family:'Kolker Brush'}
+.t-refx{font-family:'Kolker Brush'}
+.t-refd{font-family:'Damion'}
+.t-kolker{font-family:'Kolker Brush'}
+.t-damion{font-family:'Damion'}
+.t-dafoe{font-family:'Mr Dafoe'}
+.t-caveat{font-family:'Caveat Brush'}
+.t-marker{font-family:'Permanent Marker'}
+.t-sairai{font-family:'Saira';font-style:italic;font-weight:800}
+.t-exo2i{font-family:'Exo 2';font-style:italic;font-weight:900}
+.t-quantico{font-family:'Quantico';font-style:italic;font-weight:700}
+.t-rajdhani{font-family:'Rajdhani';font-weight:700}
+.t-squada{font-family:'Squada One'}
+.t-tomorrowi{font-family:'Tomorrow';font-style:italic;font-weight:700}
+.t-kaushan{font-family:'Kaushan Script'}
+.t-oswald{font-family:'Oswald';font-weight:700}
 
 /* Modo captura: ?captura=A|B&t=1234 deja una sola escena a pantalla completa y
    congelada en ese milisegundo, para sacarle una foto desde Edge headless. */
@@ -99,25 +110,34 @@ body.captura .escena{position:fixed;inset:0;width:100vw;height:100vh;
 
   <!-- B -->
   <div class="pieza">
-    <div class="cab"><span class="num">B</span><span class="tit">Gecko Games · el gecko se desarma</span><span class="dur">4.25 s</span></div>
-    <p class="desc">El enjambre arma el gecko y el gecko <b>se queda quieto un momento</b>; después se
-       encoge, revienta y esos mismos píxeles vuelan hasta formar <b>Gecko Games</b>: las dos palabras
-       a la vez, cada una con su propio barrido de izquierda a derecha. La fila se queda quieta,
-       se encoge y el centro se la traga en espiral; de ese punto brotan las iniciales <b>GG</b>,
-       que cierran en píxeles: rejilla densa, borde recto, la textura de píxel como parte del logo.
-       Con una cara de <b>pincel</b> la fila va en caja mixta y más grande, porque en versalitas una
-       cursiva se lee mal y con el tope de las de palo el trazo fino no sobrevivía a la rejilla.</p>
+    <div class="cab"><span class="num">B</span><span class="tit">Gecko Games · el gecko se desarma</span><span class="dur">4.4 s</span></div>
+    <p class="desc">El enjambre arma el gecko y el gecko <b>se queda quieto un momento</b>, ya nítido; después se
+       encoge, revienta y esos mismos puntos vuelan hasta formar <b>Gecko Games</b>, las dos palabras a la vez,
+       que se resuelven en letra lisa. La fila se encoge y el centro se la traga en espiral; de ese punto brotan
+       las iniciales <b>GG</b>, nítidas. Por defecto las GG son la G de su lettering y la fila va en Kolker Brush.
+       Con <b>?liso=0</b> en la dirección vuelve la versión en píxeles, con sus propias caras.</p>
     <div class="tipos">
       <span class="etq">Tipografía:</span>
-      <button class="t-kaushan"  aria-pressed="true"  onclick="tipo('kaushan')">Kaushan Script</button>
-      <button class="t-damion"   aria-pressed="false" onclick="tipo('damion')">Damion</button>
-      <button class="t-yellow"   aria-pressed="false" onclick="tipo('yellow')">Yellowtail</button>
-      <button class="t-sriracha" aria-pressed="false" onclick="tipo('sriracha')">Sriracha</button>
-      <button class="t-caveat"   aria-pressed="false" onclick="tipo('caveat')">Caveat Brush</button>
-      <button class="t-marker"   aria-pressed="false" onclick="tipo('marker')">Permanent Marker</button>
-      <button class="t-pacifico" aria-pressed="false" onclick="tipo('pacifico')">Pacifico</button>
-      <button class="t-oswald"   aria-pressed="false" onclick="tipo('oswald')">Oswald (palo)</button>
-      <button class="t-mont"     aria-pressed="false" onclick="tipo('mont')">Montserrat</button>
+      <button class="t-su" data-liso="1" aria-pressed="false" onclick="tipo('su')">Su G + Kolker Brush</button>
+      <button class="t-jersey20" data-pixel="1"  aria-pressed="true" onclick="tipo('jersey20')">Jersey 20 (pixel)</button>
+      <button class="t-jersey15" data-pixel="1"  aria-pressed="false" onclick="tipo('jersey15')">Jersey 15 (pixel)</button>
+      <button class="t-press" data-pixel="1"     aria-pressed="false" onclick="tipo('press')">Press Start 2P (pixel)</button>
+      <button class="t-sairai" data-liso="1" data-pixel="1"    aria-pressed="false" onclick="tipo('sairai')">Saira Italic</button>
+      <button class="t-quantico" data-pixel="1"  aria-pressed="false" onclick="tipo('quantico')">Quantico Italic</button>
+      <button class="t-squada" data-pixel="1"    aria-pressed="false" onclick="tipo('squada')">Squada One</button>
+      <button class="t-rajdhani" data-pixel="1"  aria-pressed="false" onclick="tipo('rajdhani')">Rajdhani</button>
+      <button class="t-ref" data-pixel="1"      aria-pressed="false"  onclick="tipo('ref')">Referencia + Kolker</button>
+      <button class="t-refx" data-pixel="1"     aria-pressed="false" onclick="tipo('refx')">Referencia encajada + Kolker</button>
+      <button class="t-refd" data-pixel="1"     aria-pressed="false" onclick="tipo('refd')">Referencia + Damion</button>
+      <button class="t-kolker" data-liso="1" data-pixel="1"   aria-pressed="false" onclick="tipo('kolker')">Kolker Brush</button>
+      <button class="t-damion" data-pixel="1"   aria-pressed="false" onclick="tipo('damion')">Damion</button>
+      <button class="t-dafoe" data-pixel="1"    aria-pressed="false" onclick="tipo('dafoe')">Mr Dafoe</button>
+      <button class="t-caveat" data-liso="1" data-pixel="1"   aria-pressed="false" onclick="tipo('caveat')">Caveat Brush</button>
+      <button class="t-marker" data-liso="1" data-pixel="1"   aria-pressed="false" onclick="tipo('marker')">Permanent Marker</button>
+      <button class="t-exo2i" data-pixel="1"     aria-pressed="false" onclick="tipo('exo2i')">Exo 2 Black Italic</button>
+      <button class="t-tomorrowi" data-pixel="1" aria-pressed="false" onclick="tipo('tomorrowi')">Tomorrow Italic</button>
+      <button class="t-kaushan" data-liso="1" data-pixel="1"   aria-pressed="false" onclick="tipo('kaushan')">Kaushan (pincel)</button>
+      <button class="t-oswald" data-pixel="1"    aria-pressed="false" onclick="tipo('oswald')">Oswald (palo)</button>
     </div>
     <div class="marco">
       <div class="escena eB" onclick="correr(this)"><canvas></canvas></div>
@@ -137,26 +157,345 @@ var VERDE = '#35d07f', CLARO = '#a8ffd3';
 var imgGk = new Image(); imgGk.src = '../assets/gecko.png';
 
 var FUENTES = {
-  oswald:   "700 {px}px 'Oswald', sans-serif",
-  kaushan:  "400 {px}px 'Kaushan Script', cursive",
+  su:       "400 {px}px 'Kolker Brush', cursive",   // fila Kolker + GG = SU G (imagen)
+  jersey20:  "400 {px}px 'Jersey 20', sans-serif",
+  jersey15:  "400 {px}px 'Jersey 15', sans-serif",
+  press:     "400 {px}px 'Press Start 2P', sans-serif",
+  ref:      "400 {px}px 'Kolker Brush', cursive",   // fila Kolker + GG de la referencia
+  refx:     "400 {px}px 'Kolker Brush', cursive",   // idem, las dos G encajadas
+  refd:     "400 {px}px 'Damion', cursive",         // fila Damion + GG de la referencia
+  dafoe:    "400 {px}px 'Mr Dafoe', cursive",
+  kolker:   "400 {px}px 'Kolker Brush', cursive",
   damion:   "400 {px}px 'Damion', cursive",
-  yellow:   "400 {px}px 'Yellowtail', cursive",
   caveat:   "400 {px}px 'Caveat Brush', cursive",
-  sriracha: "400 {px}px 'Sriracha', cursive",
   marker:   "400 {px}px 'Permanent Marker', cursive",
-  pacifico: "400 {px}px 'Pacifico', cursive",
-  mont:     "700 {px}px 'Mont', sans-serif"
+  sairai:    "italic 800 {px}px 'Saira', sans-serif",
+  exo2i:     "italic 900 {px}px 'Exo 2', sans-serif",
+  quantico:  "italic 700 {px}px 'Quantico', sans-serif",
+  rajdhani:  "700 {px}px 'Rajdhani', sans-serif",
+  squada:    "400 {px}px 'Squada One', sans-serif",
+  tomorrowi: "italic 700 {px}px 'Tomorrow', sans-serif",
+  kaushan:   "400 {px}px 'Kaushan Script', cursive",
+  oswald:    "700 {px}px 'Oswald', sans-serif"
 };
-/* Las caras de pincel son CURSIVAS: en versalitas se leen mal y no se
-   parecen en nada a la referencia, asi que la fila va en caja mixta. */
-var ESCRITA = {kaushan:1, damion:1, yellow:1, caveat:1,
-               sriracha:1, marker:1, pacifico:1};
+var ESCRITA = {kaushan:1, caveat:1, marker:1, dafoe:1, kolker:1, damion:1, ref:1, refx:1, refd:1, su:1};
 /* Las GG no son dos letras sueltas: van con tracking NEGATIVO para que los dos
    trazos se enganchen y el par lea como una sola silueta, que es lo que hace
    que un monograma parezca marca y no texto. Cada cara necesita lo suyo. */
-var TRACK_GG = {oswald:-.03, mont:0, kaushan:-.05, damion:-.04,
-                yellow:-.02, sriracha:-.04, caveat:-.04, marker:0, pacifico:-.04};
-var TIPO = 'kaushan';
+var TRACK_GG = {sairai:0, exo2i:.01, quantico:-.03, rajdhani:-.02,
+                squada:-.02, tomorrowi:-.02, kaushan:-.05, oswald:-.03,
+                caveat:-.02, marker:.12};
+/* PIXEL ART por cara: celdas de alto de la rejilla de las GG y de la fila, y
+   umbral de cobertura con que se enciende una celda. Rejilla GRUESA a
+   proposito: la forma la decide la celda, como en un sprite. */
+var REJILLA = {
+  caveat:  {gg:18, fila:20, umbral:.45, altoGG:.30},
+  marker:  {gg:18, fila:20, umbral:.50, altoGG:.30},
+  /* la fila de pincel fino necesita su propia rejilla, algo mas fina que la
+     de las GG: a 20 filas el trazo de Kolker se rompia en puntos */
+  su:      {gg:18, fila:26, umbral:.45, altoGG:.30},
+  ref:     {gg:18, fila:26, umbral:.45, altoGG:.30},
+  refx:    {gg:18, fila:26, umbral:.45, altoGG:.30},
+  refd:    {gg:18, fila:20, umbral:.45, altoGG:.30},
+  kolker:  {gg:18, fila:26, umbral:.45, altoLiso:.36},
+  dafoe:   {gg:18, fila:26, umbral:.45},
+  /* Fuentes PIXEL NATIVAS: filas = alto de la tinta en pixeles de SU diseno,
+     medido renderizandolas grandes (tramo minimo de la escalera). Asi cada
+     celda cae exactamente sobre un pixel del disenador; nada de remuestreo.
+     Sin espaciado ni tracking extra, que romperian esa rejilla. */
+  jersey20:  {gg:20, fila:20, umbral:.5, nativa:1},
+  jersey15:  {gg:15, fila:15, umbral:.5, nativa:1},
+  press:     {gg:7,  fila:7,  umbral:.5, nativa:1},
+  _:       {gg:18, fila:20, umbral:.45}
+};
+/* Monogramas retocados a mano, por cara y alto NOMINAL de rejilla (el que se
+   pide con ?rej=). Cada uno parte de la G que saca el muestreo y corrige solo
+   lo que la hacia ilegible:
+   - Caveat Brush: se quita la espuela que bajaba 2-3 celdas bajo el bol; con
+     ella la G se leia "g" o "6". Asta y barra a grosor constante.
+   - Permanent Marker: su remate era una CUNA maciza apoyada en la barra de
+     abajo, que cerraba una contraforma y la leia "6". Se convierte en lo que
+     tiene una G: barra horizontal hacia dentro y asta que baja a la derecha.
+     El trazo diagonal, que es lo que la hace rotulador, queda intacto. */
+var RETOQUE_GG = {
+  /* Saira, Quantico, Squada y Rajdhani en sprite: segun la fase en que caia
+     cada G en la rejilla, las dos salian distintas (asta de 4 celdas en una y
+     de 3 en la otra). Se repite la PRIMERA G con el mismo hueco. */
+  'rajdhani|18': {hueco:3, g:[
+    '..########..',
+    '.##########.',
+    '############',
+    '####....####',
+    '####.....###',
+    '####.....###',
+    '####........',
+    '####........',
+    '####..######',
+    '####..######',
+    '####..######',
+    '####....####',
+    '####.....###',
+    '####.....###',
+    '####....####',
+    '############',
+    '.###########',
+    '..########..']},
+  'squada|18': {hueco:2, g:[
+    '..#######.',
+    '.#########',
+    '##########',
+    '####...###',
+    '####...###',
+    '####......',
+    '####......',
+    '####......',
+    '####.#####',
+    '####.#####',
+    '####.#####',
+    '####...###',
+    '####...###',
+    '####...###',
+    '####...###',
+    '##########',
+    '.#########',
+    '..#######.']},
+  'quantico|18': {hueco:1, g:[
+    '....#########..',
+    '..############.',
+    '.##############',
+    '.####......###.',
+    '.####......###.',
+    '.####..........',
+    '.####..........',
+    '.####..........',
+    '.####..........',
+    '.###...#######.',
+    '.###...#######.',
+    '.###...#######.',
+    '####......####.',
+    '####......###..',
+    '####......###..',
+    '#############..',
+    '#############..',
+    '..#########....']},
+  /* Saira es italica: sus dos G se solapan en columnas, asi que se corta a
+     mano (columnas 0-16 = primera G; la segunda empieza en la 17) */
+  'sairai|18': {hueco:0, g:[
+    '......##########.',
+    '....#############',
+    '...##############',
+    '..##############.',
+    '..######.........',
+    '..#####..........',
+    '.######..........',
+    '.#####...######..',
+    '.#####..#######..',
+    '.#####..#######..',
+    '######..#######..',
+    '######....#####..',
+    '#####.....#####..',
+    '######....####...',
+    '##############...',
+    '##############...',
+    '.#############...',
+    '...##########....']},
+  /* La G de "Gaming" del lettering de referencia, aislada por color, pasada
+     por la rejilla de 18 filas (umbral bajo, el pincel seco deja huecos) y
+     retocada a mano: fuera la "a" que se colaba bajo el remate y la punta
+     de la barra de la G de "Gecko"; el barrido de arriba engordado a 4-6
+     celdas y la base dejada fina, que es el contraste del pincel original. */
+  'ref|18':  {hueco:0, g:[
+    '...................####.',
+    '.................#######',
+    '..............##########',
+    '...........#######...###',
+    '.........#######....####',
+    '........######.....####.',
+    '......######........##..',
+    '.....######.............',
+    '....#####...............',
+    '...#####..........######',
+    '..####......###########.',
+    '.####.......##########..',
+    '.###...........######...',
+    '###........#####........',
+    '###....######...........',
+    '##..#######.............',
+    '.#######................',
+    '..###...................']},
+  /* la misma G encajada: la barra de la primera entra en la segunda, como la
+     barra que atraviesa la palabra en la referencia */
+  'refx|18': {hueco:-6, g:[
+    '...................####.',
+    '.................#######',
+    '..............##########',
+    '...........#######...###',
+    '.........#######....####',
+    '........######.....####.',
+    '......######........##..',
+    '.....######.............',
+    '....#####...............',
+    '...#####..........######',
+    '..####......###########.',
+    '.####.......##########..',
+    '.###...........######...',
+    '###........#####........',
+    '###....######...........',
+    '##..#######.............',
+    '.#######................',
+    '..###...................']},
+  'refd|18': {hueco:0, g:[
+    '...................####.',
+    '.................#######',
+    '..............##########',
+    '...........#######...###',
+    '.........#######....####',
+    '........######.....####.',
+    '......######........##..',
+    '.....######.............',
+    '....#####...............',
+    '...#####..........######',
+    '..####......###########.',
+    '.####.......##########..',
+    '.###...........######...',
+    '###........#####........',
+    '###....######...........',
+    '##..#######.............',
+    '.#######................',
+    '..###...................']},
+  'caveat|14': {hueco:1, g:[
+    '...#####.',
+    '.########',
+    '.###...##',
+    '###......',
+    '###......',
+    '###......',
+    '###.#####',
+    '###...###',
+    '###...###',
+    '###...###',
+    '####..###',
+    '.########',
+    '..####.##',
+    '.......##']},
+  'caveat|18': {hueco:2, g:[
+    '....######.',
+    '..#########',
+    '.####....##',
+    '.###.......',
+    '####.......',
+    '###........',
+    '###........',
+    '###..######',
+    '###..######',
+    '###.....###',
+    '###.....###',
+    '###.....###',
+    '####....###',
+    '.####..####',
+    '..#########',
+    '...#####.##',
+    '.........##']},
+  'caveat|24': {hueco:2, g:[
+    '......#######..',
+    '....##########.',
+    '...############',
+    '..#####.....###',
+    '.#####.......##',
+    '.####..........',
+    '#####..........',
+    '####...........',
+    '####...........',
+    '####...........',
+    '####...########',
+    '####...########',
+    '####.......####',
+    '####.......####',
+    '####.......####',
+    '#####......####',
+    '#####.....#####',
+    '.#####...######',
+    '..#############',
+    '....#######..##',
+    '.............##']},
+  'marker|14': {hueco:1, g:[
+    '.........#.....',
+    '.......#####...',
+    '......######...',
+    '....#######....',
+    '...######......',
+    '..######.......',
+    '.#####.........',
+    '.####...#######',
+    '####....#######',
+    '####........###',
+    '###...#########',
+    '.#############.',
+    '.###########...',
+    '..######.......']},
+  'marker|18': {hueco:2, g:[
+    '............#.......',
+    '..........#####.....',
+    '........#######.....',
+    '.......########.....',
+    '......########......',
+    '.....#######........',
+    '...########.........',
+    '...######...........',
+    '..######....########',
+    '.######.....########',
+    '.#####..........####',
+    '#####...........####',
+    '####............####',
+    '####...#############',
+    '.##################.',
+    '.################...',
+    '..###########.......',
+    '...######...........']},
+  'marker|24': {hueco:2, g:[
+    '................#..........',
+    '..............#####........',
+    '.............#######.......',
+    '...........#########.......',
+    '.........############......',
+    '........############.......',
+    '.......###########.........',
+    '......##########...........',
+    '.....#########.............',
+    '....#########..............',
+    '...#########...............',
+    '..########.....############',
+    '..#######......############',
+    '.#######.......############',
+    '#######...............#####',
+    '#######...............#####',
+    '######................#####',
+    '#####.......###############',
+    '.#########################.',
+    '.########################..',
+    '.######################....',
+    '..#################........',
+    '...#############...........',
+    '....#######................']}
+};
+/* Junta entre celdas como fraccion de la celda. SIN junta: con celdas gordas
+   la escalera del borde ya dice "pixel"; una junta fina se volvia, en un
+   celular, la cuadricula encima de la letra que se queria evitar, y al
+   posarse las GG parecia que se agrietaban. ?junta= solo para comparar. */
+var JUNTA = 1;
+/* MODO LISO (por defecto): el enjambre arma lo mismo, pero cada etapa se
+   resuelve en su version NITIDA (gecko, fila, GG) en vez de quedarse en
+   celdas. ?liso=0 vuelve al modo pixel, que sigue entero. */
+var LISO = new URLSearchParams(location.search).get('liso') !== '0';
+var TIPO = LISO ? 'su' : 'jersey20';
+/* La G de "Gaming" del lettering de referencia del dueno: aislada por color,
+   limpiada a mano (fuera la "a", la punta de la barra de "Gecko" y el trazo
+   que baja de la barra), con alfa suave. 331x242, blanca sobre transparente. */
+var IMG_G = new Image();
+IMG_G.src = 'data:image/png;base64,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';
+/* en el monograma liso la segunda G arranca a este % del ancho de la primera:
+   las dos se encajan como en el lettering, donde los trazos se cruzan */
+var PASO_G = .80;
 
 /* Azar con semilla fija: el enjambre tiene que salir IGUAL en cada pasada, o
    la captura cuadro a cuadro (un Edge por cuadro) daria un hormiguero. */
@@ -212,62 +551,177 @@ function puntosGecko(){
   return p;
 }
 
-/* ---------- puntos de un texto, en unidades de alto de letra ----------
-   Devuelve {p, ancho}: p en unidades donde 1 = alto de la mayuscula, y
-   centrado por la TINTA, no por la caja del tipo. */
-var cacheTx = {};
-function puntosTexto(txt, tipo, espaciado, pas){
-  pas = pas || 2;
-  var clave = txt + '|' + tipo + '|' + espaciado + '|' + pas;
-  if(cacheTx[clave]) return cacheTx[clave];
-  var F = 64, fuente = FUENTES[tipo].replace('{px}', F);
+/* ---------- texto como PIXEL ART ----------
+   Se dibuja el texto grande, se parte su tinta en `filas` celdas de alto y
+   cada celda se enciende si su cobertura media pasa `umbral`. La forma de la
+   letra la decide la REJILLA (escalera visible, celdas que se cuentan), no un
+   glifo liso con una cuadricula encima, que es lo que hacia el muestreo fino.
+   `retoque` son celdas corregidas a mano: [columna, fila, 0|1].
+   Devuelve {p, ancho, paso, alto, malla}: p son los centros de celda en
+   unidades de alto de la rejilla, con la palabra a la que pertenecen. */
+/* ---------- version NITIDA: lienzo recortado justo a la tinta ----------
+   El modo liso dibuja esto encima de las particulas cuando llegan, y ademas
+   muestrea ESTE MISMO lienzo para sacar sus destinos: asi el glifo nitido cae
+   exactamente donde aterrizaron. */
+var cacheRec = {};
+function recorteTinta(c, clave, caja){
+  var min = 1e9, max = -1e9, arr = 1e9, aba = -1e9;
+  if(caja){ min = caja[0]; arr = caja[1]; max = caja[2]; aba = caja[3]; }
+  else {
+  var A = c.width, B = c.height, d = c.getContext('2d').getImageData(0, 0, A, B).data;
+  for(var y = 0; y < B; y++) for(var i = 0; i < A; i++){
+    if(d[(y*A + i)*4 + 3] > 40){ if(i < min) min = i; if(i > max) max = i; if(y < arr) arr = y; if(y > aba) aba = y; }
+  }
+  }
+  var r = document.createElement('canvas'); r.width = max - min + 1; r.height = aba - arr + 1;
+  r.getContext('2d').drawImage(c, min, arr, r.width, r.height, 0, 0, r.width, r.height);
+  r._clave = clave; r._caja = [min, arr, max, aba];
+  return r;
+}
+function textoNitido(txt, tipo, espaciado){
+  var clave = 'N|' + txt + '|' + tipo + '|' + espaciado;
+  if(cacheRec[clave]) return cacheRec[clave];
+  var F = 360, fuente = FUENTES[tipo].replace('{px}', F);
   var c = document.createElement('canvas'), x = c.getContext('2d');
-  x.font = fuente;
-  x.letterSpacing = (F*espaciado) + 'px';
-  var an = Math.ceil(x.measureText(txt).width) + F*2;
-  c.width = an; c.height = F*2.4;
+  x.font = fuente; x.letterSpacing = (F*espaciado) + 'px';
+  c.width = Math.ceil(x.measureText(txt).width) + F*2; c.height = Math.ceil(F*2.6);
   x = c.getContext('2d');
-  x.font = fuente;
-  x.letterSpacing = (F*espaciado) + 'px';
+  x.font = fuente; x.letterSpacing = (F*espaciado) + 'px';
+  x.textBaseline = 'middle'; x.fillStyle = VERDE;
+  x.fillText(txt, F, c.height/2);
+  return (cacheRec[clave] = recorteTinta(c, clave));
+}
+/* SU G, tenida de verde una sola vez */
+var cacheGv = null;
+function gVerde(){
+  if(cacheGv) return cacheGv;
+  var c = document.createElement('canvas'); c.width = IMG_G.naturalWidth; c.height = IMG_G.naturalHeight;
+  var x = c.getContext('2d'); x.drawImage(IMG_G, 0, 0);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = VERDE; x.fillRect(0, 0, c.width, c.height);
+  return (cacheGv = c);
+}
+/* La fila de la opcion 1: las dos G son SU G (la misma imagen que las GG
+   finales) y el resto, "ecko" y "ames", va en Kolker. La G se escala sobre la
+   altura de mayuscula de Kolker y apoya en su misma linea base; "e" y "a" se
+   meten bajo el remate de la G (kerning a ojo, FILA_SU). Devuelve la fila
+   completa (para muestrear y fundir) y la misma fila SIN las G (lo que se
+   disuelve en el colapso), con las cajas de las dos G. */
+var FILA_SU = {altoG:1.12, bajaG:.10, kernE:.885, kernA:.885, espacio:.36};
+function filaSu(){
+  var clave = 'N|filaSu|' + JSON.stringify(FILA_SU);
+  if(cacheRec[clave]) return cacheRec[clave];
+  var F = 360, fuente = FUENTES.su.replace('{px}', F), g = gVerde();
+  var m = document.createElement('canvas').getContext('2d'); m.font = fuente;
+  var capH = m.measureText('H').actualBoundingBoxAscent;
+  var gh = capH*FILA_SU.altoG, gw = gh*g.width/g.height;
+  var wE = m.measureText('ecko').width, wA = m.measureText('ames').width;
+  var W = Math.ceil(gw*2 + wE + wA + F*(FILA_SU.espacio + 1)), H = Math.ceil(F*2.6), y0 = Math.round(F*1.6);
+  var lienzo = function(conG){
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d'); x.font = fuente; x.fillStyle = VERDE; x.textBaseline = 'alphabetic';
+    var cur = F*0.5, cajas = [];
+    [['ecko', FILA_SU.kernE, wE], ['ames', FILA_SU.kernA, wA]].forEach(function(pal, k){
+      var gx = cur, gy = y0 + gh*FILA_SU.bajaG - gh;
+      if(conG) x.drawImage(g, gx, gy, gw, gh);
+      cajas.push([gx, gy, gw, gh]);
+      cur += gw*pal[1];
+      x.fillText(pal[0], cur, y0);
+      cur += pal[2] + (k === 0 ? F*FILA_SU.espacio : 0);
+    });
+    return {c:c, cajas:cajas};
+  };
+  var con = lienzo(true), sin = lienzo(false);
+  var lleno = recorteTinta(con.c, clave), caja = lleno._caja;
+  var hueco = recorteTinta(sin.c, clave + '|sinG', caja);
+  /* cajas de las G en coordenadas del lienzo recortado */
+  lleno._cajasG = con.cajas.map(function(q){ return [q[0] - caja[0], q[1] - caja[1], q[2], q[3]]; });
+  lleno._sinG = hueco;
+  return (cacheRec[clave] = lleno);
+}
+/* el monograma con la G del lettering: dos copias encajadas, tenidas de verde */
+function ggDeImagen(){
+  var clave = 'N|imagenG|' + PASO_G;
+  if(cacheRec[clave]) return cacheRec[clave];
+  var w = IMG_G.naturalWidth, h = IMG_G.naturalHeight, dx = Math.round(w*PASO_G);
+  var c = document.createElement('canvas'); c.width = dx + w + 8; c.height = h + 8;
+  var x = c.getContext('2d');
+  x.drawImage(IMG_G, 4, 4); x.drawImage(IMG_G, 4 + dx, 4);
+  x.globalCompositeOperation = 'source-in'; x.fillStyle = VERDE; x.fillRect(0, 0, c.width, c.height);
+  var r = recorteTinta(c, clave), cj = r._caja;
+  r._cajasG = [[4 - cj[0], 4 - cj[1], w, h], [4 + dx - cj[0], 4 - cj[1], w, h]];
+  return (cacheRec[clave] = r);
+}
+
+var cacheCel = {};
+/* txt puede ser un texto o un lienzo ya recortado (modo liso) */
+function celdasTexto(txt, tipo, espaciado, filas, umbral, retoque){
+  var nombre = typeof txt === 'string' ? txt : txt._clave;
+  var clave = [nombre, tipo, espaciado, filas, umbral, JSON.stringify(retoque || 0)].join('|');
+  if(cacheCel[clave]) return cacheCel[clave];
+  var c, x;
+  if(typeof txt !== 'string'){ c = txt; x = c.getContext('2d'); }
+  else {
+  var F = 240, fuente = FUENTES[tipo].replace('{px}', F);
+  c = document.createElement('canvas'); x = c.getContext('2d');
+  x.font = fuente; x.letterSpacing = (F*espaciado) + 'px';
+  c.width = Math.ceil(x.measureText(txt).width) + F*2; c.height = Math.ceil(F*2.6);
+  x = c.getContext('2d');
+  x.font = fuente; x.letterSpacing = (F*espaciado) + 'px';
   x.textBaseline = 'middle'; x.fillStyle = '#fff';
   x.fillText(txt, F, c.height/2);
-  var d = x.getImageData(0, 0, c.width, c.height).data, p = [];
+  }
+  var A = c.width, B = c.height, d = x.getImageData(0, 0, A, B).data;
   var min = 1e9, max = -1e9, arr = 1e9, aba = -1e9;
-  for(var y = 0; y < c.height; y += pas){
-    for(var i = 0; i < c.width; i += pas){
-      if(d[(y*c.width + i)*4 + 3] > 128){
-        p.push([i, y]);
-        if(i < min) min = i;
-        if(i > max) max = i;
-        if(y < arr) arr = y;
-        if(y > aba) aba = y;
-      }
+  for(var y = 0; y < B; y++) for(var i = 0; i < A; i++){
+    if(d[(y*A + i)*4 + 3] > 40){
+      if(i < min) min = i; if(i > max) max = i;
+      if(y < arr) arr = y; if(y > aba) aba = y;
     }
   }
-  /* a que PALABRA pertenece cada punto. Las columnas con tinta seguidas
-     forman trazos; el hueco del espacio los separa en palabras. */
-  var hay = {}, xs = [];
-  for(var k = 0; k < p.length; k++){ var cxx = p[k][0]; if(!hay[cxx]){ hay[cxx] = 1; xs.push(cxx); } }
-  xs.sort(function(u, v){ return u - v; });
-  /* el hueco del espacio es con diferencia el mas ancho, asi que se mide
-     contra el mayor en vez de contra un umbral fijo, que dependeria del
-     tracking y de la cara. Con una cursiva las LETRAS van pegadas pero las
-     palabras no, asi que esto sigue dando 2 (comprobado en las 10 caras). */
-  var mayor = 0;
-  for(var k = 1; k < xs.length; k++){ var h2 = xs[k] - xs[k-1]; if(h2 > mayor) mayor = h2; }
-  var pal = {}, np = 0;
-  for(var k = 0; k < xs.length; k++){
-    if(k > 0 && xs[k] - xs[k-1] > Math.max(pas*3, mayor*0.6)) np++;
-    pal[xs[k]] = np;
+  var lado = (aba - arr + 1)/filas, cols = Math.max(1, Math.round((max - min + 1)/lado));
+  var malla = [];
+  for(var r = 0; r < filas; r++){
+    var fl = [], y0 = Math.floor(arr + r*lado), y1 = Math.floor(arr + (r + 1)*lado);
+    for(var k = 0; k < cols; k++){
+      var x0 = Math.floor(min + k*lado), x1 = Math.floor(min + (k + 1)*lado), su = 0, nn = 0;
+      for(var yy = y0; yy < y1; yy++) for(var xx = x0; xx < x1; xx++){ su += d[(yy*A + xx)*4 + 3]; nn++; }
+      fl.push(nn && su/(nn*255) >= umbral ? 1 : 0);
+    }
+    malla.push(fl);
   }
-  var mx = (min + max)/2, my = (arr + aba)/2, alto = (aba - arr) || F;
-  for(var k = 0; k < p.length; k++){
-    p[k] = [(p[k][0] - mx)/alto, (p[k][1] - my)/alto, pal[p[k][0]]];
+  if(retoque && retoque.g){
+    /* Sprite dibujado a mano: la G corregida celda a celda, dos veces con un
+       hueco fijo. Las dos G salen IDENTICAS; el muestreo las sacaba distintas
+       segun en que fase de la rejilla caia cada una. */
+    /* hueco negativo: la segunda G se encaja en la primera (se suman celdas),
+       como en el lettering de referencia, donde la barra cruza la palabra */
+    var h = retoque.hueco || 0, w = retoque.g[0].length;
+    malla = retoque.g.map(function(f){
+      var r = []; for(var k = 0; k < 2*w + h; k++) r.push(0);
+      for(var k = 0; k < w; k++) if(f.charAt(k) === '#'){ r[k] = 1; r[k + w + h] = 1; }
+      return r;
+    });
+    filas = malla.length; cols = malla[0].length;
+  } else {
+    (retoque || []).forEach(function(q){ if(malla[q[1]] && q[0] < cols) malla[q[1]][q[0]] = q[2]; });
   }
-  /* paso = separacion entre muestras, en las mismas unidades que p:
-     con eso el pixel se dibuja del tamano del hueco y la malla no se abre */
-  cacheTx[clave] = {p:p, ancho:(max - min)/alto, paso:pas/alto, alto:alto};
-  return cacheTx[clave];
+  /* palabras: el hueco de columnas vacias mas ancho es el espacio */
+  var llena = [];
+  for(var k = 0; k < cols; k++){ llena[k] = 0; for(var r = 0; r < filas; r++) if(malla[r][k]) llena[k] = 1; }
+  var corrida = 0, mayor = 0;
+  for(var k = 0; k < cols; k++){ if(llena[k]) corrida = 0; else { corrida++; if(corrida > mayor) mayor = corrida; } }
+  var pal = [], np = 0; corrida = 0;
+  for(var k = 0; k < cols; k++){
+    if(!llena[k]){ corrida++; continue; }
+    if(corrida > 0 && pal.length && corrida >= Math.max(1, mayor*0.6) && mayor >= 2) np++;
+    corrida = 0; pal[k] = np;
+  }
+  var pts = [];
+  for(var r = 0; r < filas; r++) for(var k = 0; k < cols; k++){
+    if(malla[r][k]) pts.push([((k + .5) - cols/2)/filas, ((r + .5) - filas/2)/filas, pal[k] || 0]);
+  }
+  cacheCel[clave] = {p:pts, ancho:cols/filas, paso:1/filas, alto:filas, malla:malla, cols:cols, filas:filas};
+  return cacheCel[clave];
 }
 
 /* ===================================================================
@@ -447,11 +901,16 @@ var TB = {entIni:0,    entDur:880,  entEsc:230,   // el enjambre arma el gecko (
    empiezan a salir hay un instante con toda la masa comprimida en un punto.
    Sin el, el colapso y la salida se pegaban y se leian como un corte. */
 TB.colFin = TB.colIni + TB.colEsc + TB.colDur;
+/* opcion 1 en liso: las dos G viajan de la fila a las GG en gsuDur ms desde
+   el colapso y despues quedan QUIETAS ~700 ms (finSu) */
+TB.gsuDur = 680;
+TB.finSu  = TB.colIni + TB.gsuDur + 700;
 
 function enjambre(esc, tFijo){
   var cv = esc.querySelector('canvas'), ctx = cv.getContext('2d');
   if(esc._raf) cancelAnimationFrame(esc._raf);
   if(!imgGk.complete){ imgGk.addEventListener('load', function(){ enjambre(esc, tFijo); }, {once:true}); return; }
+  if(!IMG_G.complete){ IMG_G.addEventListener('load', function(){ enjambre(esc, tFijo); }, {once:true}); return; }
   _sem = 20251126;
 
   var dpr = Math.min(devicePixelRatio || 1, 2);
@@ -466,12 +925,25 @@ function enjambre(esc, tFijo){
 
   var esCur = !!ESCRITA[TIPO];
   var trGG = TRACK_GG[TIPO] != null ? TRACK_GG[TIPO] : 0;
+  var cfg0 = REJILLA[TIPO] || REJILLA._;
+  if(cfg0.nativa) trGG = 0;   // la rejilla nativa no admite medio pixel de tracking
   var gk = puntosGecko();
   var TXT = ESCRITA[TIPO] ? 'Gecko Games' : 'GECKO GAMES';
-  var fila = puntosTexto(TXT, TIPO, ESCRITA[TIPO] ? 0 : 0.05);
-  /* Las GG cierran la intro EN PIXELES, y son la etapa mas grande de todas:
-     se muestrean al doble de resolucion para que la rejilla no se abra. */
-  var ini  = puntosTexto('GG', TIPO, trGG, 1);
+  var cfg = REJILLA[TIPO] || REJILLA._;
+  /* ?rej= y ?rejf= solo para comparar tamanos de rejilla en las capturas */
+  var rejGG = +CAP.get('rej') || cfg.gg, rejF = +CAP.get('rejf') || cfg.fila;
+  var junta = +CAP.get('junta') || cfg.junta || JUNTA;
+  var espF = (ESCRITA[TIPO] || cfg.nativa) ? 0 : 0.05;
+  /* En LISO los destinos salen del lienzo nitido con una rejilla FINA que no
+     se ve nunca (solo reparte las particulas); al llegar se funde el glifo. */
+  /* opcion 1 (su): las G de la fila son SU G, las mismas que las GG */
+  var SU = LISO && TIPO === 'su';
+  var nitF = LISO ? (SU ? filaSu() : textoNitido(TXT, TIPO, espF)) : null;
+  var nitG = LISO ? (TIPO === 'su' ? ggDeImagen() : textoNitido('GG', TIPO, trGG)) : null;
+  var fila = LISO ? celdasTexto(nitF, TIPO, 0, 64, .5)
+                  : celdasTexto(TXT, TIPO, espF, rejF, cfg.umbral);
+  var ini  = LISO ? celdasTexto(nitG, TIPO, 0, 64, .5)
+                  : celdasTexto('GG', TIPO, trGG, rejGG, cfg.umbral, RETOQUE_GG[TIPO + '|' + rejGG]);
 
   /* La fila ocupa a lo ancho el 76% (palo) u 82% (cursiva). El tope de alto
      sube de 0.17 a 0.30 con una cursiva porque ahi el alto medido va de la
@@ -479,8 +951,17 @@ function enjambre(esc, tFijo){
      quedaba diminuta y el trazo fino no sobrevivia a la rejilla. */
   var altoFila = Math.min(S*(esCur ? 0.30 : 0.17), (W*(esCur ? 0.82 : 0.76))/fila.ancho);
   /* el monograma tambien se topa a lo ancho: hay caras muy anchas en el
-     selector (Permanent Marker) y sin tope se saldrian del cuadro */
-  var altoGG   = Math.min(S*(esCur ? 0.38 : 0.30), (W*0.58)/ini.ancho);
+     selector y sin tope se saldrian del cuadro */
+  /* en LISO el tope de las GG es propio: el 0.38 de las cursivas existia para
+     compensar descendentes en la rejilla, y en liso agrandaba Kaushan de mas */
+  var fracGG = LISO ? (cfg.altoLiso || 0.30) : (cfg.altoGG || (esCur ? 0.38 : 0.30));
+  var altoGG   = Math.min(S*fracGG, (W*0.58)/ini.ancho);
+  /* paso de celda ENTERO en pantalla: con un paso fraccionario cada celda
+     redondea distinto y la junta sale de 1, 2 o 0 px al azar */
+  if(!LISO){
+  altoFila = Math.max(2, Math.round(altoFila/fila.filas))*fila.filas;
+  altoGG   = Math.max(2, Math.round(altoGG/ini.filas))*ini.filas;
+  }
 
   /* separacion entre pixeles en cada momento: el cuadrito se dibuja de ese
      tamano, si no la malla se abre al agrandar (GG es lo mas grande) */
@@ -497,8 +978,15 @@ function enjambre(esc, tFijo){
     if(pMax[w] == null || v > pMax[w]) pMax[w] = v;
   }
 
+  /* alfa de SU G en coordenadas relativas (0..1) */
+  var alfaG = null;
+  if(SU){
+    var gc = gVerde(), gd = gc.getContext('2d').getImageData(0, 0, gc.width, gc.height).data;
+    alfaG = function(u, v){ return gd[((Math.floor(v*gc.height))*gc.width + Math.floor(u*gc.width))*4 + 3]; };
+  }
   var n = Math.max(gk.length, fila.p.length, ini.p.length);
   var ps = new Array(n);
+  var jitGk = LISO ? espGk : 0, jitF = LISO ? espFila : 0, jitG = LISO ? espGG : 0;
   for(var i = 0; i < n; i++){
     var a = gk[i % gk.length], b = fila.p[i % fila.p.length], c = ini.p[i % ini.p.length];
     var ang = rnd()*Math.PI*2, d = fuera*(.62 + rnd()*.30);
@@ -531,6 +1019,25 @@ function enjambre(esc, tFijo){
       cr:(1 - Math.min(1, Math.abs(b[0])/Math.max(.001, fila.ancho/2)))*TB.colEsc,
       g:0.80 + rnd()*0.35
     };
+    /* LISO: los destinos salen de una rejilla regular; sin este desplazamiento
+       dentro de la celda, antes del fundido los puntos dibujaban una malla.
+       Usa valores YA sembrados de la particula: no gasta rnd(), no cambia nada mas */
+    /* SU: que particulas forman las G de la fila. Esas no se disuelven:
+       la G nitida que las sustituye sobrevive y viaja a su sitio en las GG */
+    if(SU){
+      var bx = nitF.width/2 + b[0]*nitF.height, by = nitF.height/2 + b[1]*nitF.height;
+      ps[i].enG = 0;
+      for(var gq = 0; gq < 2; gq++){
+        var cg = nitF._cajasG[gq], u = (bx - cg[0])/cg[2], v = (by - cg[1])/cg[3];
+        if(u >= 0 && u < 1 && v >= 0 && v < 1 && alfaG(u, v) > 40){ ps[i].enG = gq + 1; break; }
+      }
+    }
+    if(LISO){
+      var q = ps[i], ju = (q.g - 0.80)/0.35 - 0.5, jv = q.arco/0.26, jw = (q.pat/(S*0.050) - 0.6)/0.8 - 0.5;
+      q.gx += ju*jitGk; q.gy += jv*jitGk;
+      q.fx += jv*jitF;  q.fy += jw*jitF;
+      q.ix += jw*jitG;  q.iy += ju*jitG;
+    }
   }
 
   function pintar(t){
@@ -542,6 +1049,20 @@ function enjambre(esc, tFijo){
              * (1 - 0.04*carga(tramo(t, TB.anfIni, TB.anfDur)));
     var rGG  = tramo(t, TB.ggIni, TB.ggDur);
     var uGG  = rGG > 0 ? golpe(Math.pow(rGG, 1.5)) : 0;  // brota lento y se pasa un pelo
+    /* LISO: cuanto de cada version nitida hay encima. Mientras una esta
+       entera, las particulas de debajo no se pintan (ya estan en su sitio). */
+    var nGk = 0, nFila = 0, nGG = 0;
+    if(LISO){
+      nGk   = tramo(t, 1000, 220) * (1 - tramo(t, TB.rotIni - 60, 110));
+      nFila = tramo(t, 2600, 160) * (1 - tramo(t, TB.colIni - 40, 70));
+      nGG   = SU ? 0 : tramo(t, 3720, 220);
+    }
+    /* las particulas siguen a opacidad plena mientras el glifo sube y se
+       apagan solo en el ultimo 15%: si bajaban a la vez, la suma de dos
+       opacidades parciales dejaba una banda mas oscura a mitad del fundido */
+    var tapa = 1 - lim((Math.max(nGk, nFila, nGG) - 0.85)/0.15);
+    /* SU: las G de la fila aparecen con la fila y no se apagan nunca */
+    var nGsu = SU ? tramo(t, 2600, 160) : 0;
 
     for(var k = 0; k < ps.length; k++){
       var p = ps[k];
@@ -579,26 +1100,76 @@ function enjambre(esc, tFijo){
       if(uGG > 0){ x += (p.ix - x)*uGG; y += (p.iy - y)*uGG; est = lim(rGG*2.0); }
 
       var esp = espGk + (espFila - espGk)*lim(uT > 0 ? vuelo(lim((uT - 0.18)/0.82)) : 0);
-      esp += (espGG - esp)*lim(uGG);
-      /* al llegar a las GG el tamano al azar se iguala: todos los cuadritos
-         miden lo mismo que la rejilla y el borde sale recto, no dentado. El
-         0.82 deja una junta de 1 px limpia: con 0.94 era de medio pixel y la
-         rejilla desaparecia, que es justo lo que no se quiere aqui. */
-      var gq = p.g + (0.82 - p.g)*lim(uGG);
+      /* en el rebote las posiciones se pasan de su sitio (uGG > 1): la celda
+         crece igual, o el sprite se abre en celdas sueltas a mitad del rebote */
+      esp += (espGG*Math.max(1, uGG) - esp)*lim(uGG);
+      /* al posarse (en la fila y en las GG) el tamano al azar se iguala:
+         todas las celdas miden lo mismo y la forma la da la rejilla */
+      var gq = p.g + (junta - p.g)*Math.max(lim(uGG), uT > 0 ? vuelo(lim((uT - 0.18)/0.82)) : 0);
       /* el engorde del pellizco SOLO mientras la masa esta comprimida: uCol
          se queda en 1 para siempre, asi que hay que apagarlo al brotar las
          GG o el logo final sale con los cuadritos al 270% y sin rejilla */
       var lado = esp*gq*(1 + 0.9*(uT > 0 ? Math.sin(Math.PI*lim(uT/0.36)) : 0)
                            + 1.7*uCol*(1 - lim(uGG)));
 
-      ctx.globalAlpha = Math.min(1, e*1.6);
+      ctx.globalAlpha = Math.min(1, e*1.6) * tapa;
+      if(SU){
+        /* las de las G: las sustituye la G nitida, que ya no se va.
+           las demas: se tragan en el centro y se apagan en el destello */
+        if(p.enG) ctx.globalAlpha = Math.min(1, e*1.6) * (1 - lim((nGsu - 0.85)/0.15));
+        else ctx.globalAlpha *= 1 - tramo(t, TB.colFin - 20, 100);
+      }
+      if(ctx.globalAlpha <= 0.003) continue;
       ctx.fillStyle = mez(est);
+      if(LISO){
+        /* LISO: puntos redondos pequenos, nunca celdas */
+        ctx.beginPath(); ctx.arc(x, y, Math.max(0.8, lado*0.62), 0, Math.PI*2); ctx.fill();
+        continue;
+      }
       /* a pixel entero: con coordenadas fraccionarias el suavizado rellenaba
          la junta entre cuadritos y la rejilla del logo no se veia */
-      var ld = Math.max(1, Math.round(lado));
+      /* hacia ARRIBA: con paso fraccionario (rebote) redondear origen y tamano
+         por separado dejaba rendijas de 1 px; asi se solapan, nunca se abren */
+      var ld = Math.max(1, Math.ceil(lado - 0.01));
       ctx.fillRect(Math.round(x - lado/2), Math.round(y - lado/2), ld, ld);
     }
     ctx.globalAlpha = 1;
+
+    /* LISO: las versiones nitidas, en el MISMO sitio y escala que las
+       particulas que las forman (encogidas con la carga; las GG crecen con el
+       rebote, igual que sus particulas) */
+    if(LISO){
+      var capa = function(cv2, alto, esc2, a){
+        if(a <= 0.003) return;
+        var hh = alto*esc2, ww = hh*cv2.width/cv2.height;
+        ctx.globalAlpha = a;
+        ctx.drawImage(cv2, cx - ww/2, cy - hh/2, ww, hh);
+        ctx.globalAlpha = 1;
+      };
+      if(nGk > 0){ var lg = ladoGk*comp; ctx.globalAlpha = nGk;
+        ctx.drawImage(geckoVerde(ladoGk*2), cx - lg/2, cy - lg/2, lg, lg); ctx.globalAlpha = 1; }
+      if(!SU){
+        capa(nitF, altoFila, comp, nFila);
+        capa(nitG, altoGG, Math.max(0.01, uGG), nGG);
+      } else {
+        /* la fila sin sus G se disuelve como siempre */
+        capa(nitF._sinG, altoFila, comp, nFila);
+        /* las dos G: de su sitio en la fila a su sitio en las GG, nitidas
+           todo el tiempo (son las que "sobreviven" al colapso) */
+        if(nGsu > 0.003){
+          var sF = altoFila*comp/nitF.height, sG = altoGG/nitG.height, uS = vuelo(tramo(t, TB.colIni, TB.gsuDur));
+          ctx.globalAlpha = nGsu;
+          for(var gq = 0; gq < 2; gq++){
+            var a0 = nitF._cajasG[gq], a1 = nitG._cajasG[gq];
+            var x0 = cx + (a0[0] - nitF.width/2)*sF, y0 = cy + (a0[1] - nitF.height/2)*sF, h0 = a0[3]*sF;
+            var x1 = cx + (a1[0] - nitG.width/2)*sG, y1 = cy + (a1[1] - nitG.height/2)*sG, h1 = a1[3]*sG;
+            var hh = h0 + (h1 - h0)*uS, ww = hh*a0[2]/a0[3];
+            ctx.drawImage(gVerde(), x0 + (x1 - x0)*uS, y0 + (y1 - y0)*uS, ww, hh);
+          }
+          ctx.globalAlpha = 1;
+        }
+      }
+    }
 
     /* el acento: toda la masa cabe en un punto y suelta un destello. Sin el,
        el colapso se leia como un parpadeo a negro de un solo cuadro. */
@@ -620,7 +1191,7 @@ function enjambre(esc, tFijo){
   function paso(now){
     var t = now - t0;
     pintar(t);
-    if(t < TB.fin) esc._raf = requestAnimationFrame(paso);
+    if(t < (SU ? TB.finSu : TB.fin)) esc._raf = requestAnimationFrame(paso);
   }
   esc._raf = requestAnimationFrame(paso);
 }
@@ -652,18 +1223,26 @@ function verAsi(btn, esVideo){
 /* ?captura=A|B&t=<ms>[&tipo=russo]: una escena sola, congelada */
 var CAP = new URLSearchParams(location.search);
 
-Promise.all([
-  document.fonts.load("700 60px 'Mont'"),
-  document.fonts.load("700 60px 'Oswald'"),
-  document.fonts.load("400 60px 'Kaushan Script'"),
-  document.fonts.load("400 60px 'Damion'"),
-  document.fonts.load("400 60px 'Yellowtail'"),
-  document.fonts.load("400 60px 'Caveat Brush'"),
-  document.fonts.load("400 60px 'Sriracha'"),
-  document.fonts.load("400 60px 'Permanent Marker'"),
-  document.fonts.load("400 60px 'Pacifico'")
-]).then(function(){
+/* Mont la usa la escena A: se espera aparte de las caras de la B */
+Promise.all(Object.keys(FUENTES).map(function(k){
+  return document.fonts.load(FUENTES[k].replace('{px}', 60));
+}).concat([document.fonts.load("700 60px 'Mont'"), IMG_G.decode()])).then(function(){
   if(CAP.get('tipo')) TIPO = CAP.get('tipo');
+  /* el selector solo ofrece las caras del modo activo */
+  document.querySelectorAll('.tipos button').forEach(function(b){
+    b.hidden = LISO ? !b.hasAttribute('data-liso') : !b.hasAttribute('data-pixel');
+    b.setAttribute('aria-pressed', b.className === 't-' + TIPO);
+  });
+  if(CAP.get('mapa')){
+    var tp = CAP.get('tipo') || TIPO, cf = REJILLA[tp] || REJILLA._, fq = +CAP.get('rej') || cf.gg;
+    var tr = TRACK_GG[tp] != null ? TRACK_GG[tp] : 0;
+    var m = celdasTexto(CAP.get('txt') || 'GG', tp, tr, fq, cf.umbral, RETOQUE_GG[tp + '|' + fq]).malla;
+    var cab = '   ' + m[0].map(function(_, k){ return k % 10; }).join('');
+    document.body.innerHTML = '<pre id="mapa">' + cab + '\n' + m.map(function(f, r){
+      return (r < 10 ? ' ' : '') + r + ' ' + f.map(function(v){ return v ? '#' : '.'; }).join('');
+    }).join('\n') + '</pre>';
+    return;
+  }
   var cual = CAP.get('captura');
   if(cual){
     var esc = document.querySelector(cual === 'A' ? '.eA' : '.eB');
