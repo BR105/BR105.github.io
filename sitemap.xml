@@ -33,11 +33,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://br105.github.io/opsira-releases/testers.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://br105.github.io/Zynora-releases/ofertas.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
