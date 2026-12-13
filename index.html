@@ -110,6 +110,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.72);backdrop-f
 .emblema{width:clamp(156px,21vw,208px);aspect-ratio:1;margin:0 auto 26px;display:block;
   -webkit-mask-image:url(assets/emblema.png);mask-image:url(assets/emblema.png);
   filter:drop-shadow(0 8px 28px rgba(53,208,127,.30))}
+/* Logo de Gecko Games (el de su intro): gecko arriba y el lettering de pincel abajo */
+.logo-games{width:clamp(260px,40vw,400px);aspect-ratio:1000/567;margin:0 auto 26px;display:block;
+  -webkit-mask-image:url(assets/logo-games.png);mask-image:url(assets/logo-games.png);
+  filter:drop-shadow(0 6px 22px rgba(53,208,127,.28))}
 .lockup .gk{width:26px;height:26px;flex:none;
   -webkit-mask-image:url(assets/gecko.png);mask-image:url(assets/gecko.png)}
 .hero h1{font-size:clamp(28px,4.6vw,46px);letter-spacing:-.03em;max-width:20ch;margin:0 auto 20px}
@@ -214,8 +218,8 @@ html.no-js .reveal{opacity:1;transform:none}
 
 <section class="section" id="apps" style="padding-top:34px">
   <div class="section-head reveal" id="windows">
-    <span class="eyebrow">Para Windows</span>
-    <h2>Lo que corre en tu PC</h2>
+    <span class="eyebrow">Apps</span>
+    <h2>Para Windows</h2>
     <p>Portables, en un solo archivo. Se descomprimen y se abren: no se instalan ni dejan nada regado en el sistema.</p>
   </div>
   <div class="wrap">
@@ -244,8 +248,8 @@ html.no-js .reveal{opacity:1;transform:none}
 
 <section class="section" id="android" style="padding-top:20px">
   <div class="section-head reveal">
-    <span class="eyebrow">Para Android</span>
-    <h2>Lo que llevas en el teléfono</h2>
+    <span class="eyebrow">Apps</span>
+    <h2>Para Android</h2>
     <p>Dos apps hermanas para tus fotos: una las edita, la otra decide en qué orden se ven.</p>
   </div>
   <div class="wrap">
@@ -272,8 +276,7 @@ html.no-js .reveal{opacity:1;transform:none}
 
 <section class="section" id="juegos" style="padding-top:20px">
   <div class="section-head reveal">
-    <span class="eyebrow">Juegos</span>
-    <h2>Lo que juegas en el teléfono</h2>
+    <div class="marca logo-games" role="img" aria-label="Gecko Games"></div>
     <p>Nuestro primer juego, para Android. Está en pruebas y puedes entrar como tester.</p>
   </div>
   <div class="wrap">
