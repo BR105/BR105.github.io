@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gecko Apps — Aplicaciones gratuitas para Windows y Android</title>
-<meta name="description" content="Gecko Apps hace aplicaciones gratuitas y sin cuentas obligatorias: Zynora y Vocyra para Windows, Opsira y Ordira para Android, y los juegos Flies Must Die y Flies Must Rush.">
+<meta name="description" content="Gecko Apps hace aplicaciones gratuitas y sin cuentas obligatorias: Zynora y Vocyra para Windows, Opsira y Ordira para Android, y los juegos Flies Must Die, Flies Must Rush y Last Bit.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="canonical" href="https://br105.github.io/">
@@ -42,7 +42,7 @@
   --text:#ececf1; --text-dim:#9c9ca8; --text-muted:#8b8b9c;
   --accent:#35d07f; --accent-soft:rgba(53,208,127,.14); --accent-line:rgba(53,208,127,.35);
   --cyan:#4dd4ff;
-  --flies:#7dff3c; --rush:#f2c832; --zynora:#966cff; --vocyra:#ff8a3d; --opsira:#ff2a2a; --ordira:#ff2a2a;
+  --flies:#7dff3c; --rush:#f2c832; --lastbit:#ff62c0; --zynora:#966cff; --vocyra:#ff8a3d; --opsira:#ff2a2a; --ordira:#ff2a2a;
   --glass:rgba(255,255,255,.07); --glass-brd:rgba(255,255,255,.20);
   --glass-hi:inset 0 1px 0 rgba(255,255,255,.18);
   --glass-sh:0 16px 44px -22px rgba(0,0,0,.55); --glass-blur:blur(18px) saturate(1.3);
@@ -152,6 +152,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.72);backdrop-f
 .cta svg{width:16px;height:16px;transition:transform .2s var(--ease)}
 .card:hover .cta svg{transform:translateX(4px)}
 .cta.pronto{color:var(--text-muted);font-weight:500;background:var(--glass);border:1px solid var(--glass-brd);border-radius:100px;padding:5px 14px;font-size:12.5px}
+.tres{grid-template-columns:repeat(3,1fr)}
 @media (max-width:860px){ .grid{grid-template-columns:1fr} }
 
 /* ---- Pie ---- */
@@ -277,10 +278,10 @@ html.no-js .reveal{opacity:1;transform:none}
 <section class="section" id="juegos" style="padding-top:20px">
   <div class="section-head reveal">
     <div class="marca logo-games" role="img" aria-label="Gecko Games"></div>
-    <p>Juegos para Android. Flies Must Die y Flies Must Rush están en pruebas y puedes entrar como tester.</p>
+    <p>Juegos para Android. Los tres están en pruebas y puedes entrar como tester.</p>
   </div>
   <div class="wrap">
-    <div class="grid reveal">
+    <div class="grid tres reveal">
       <a class="card" href="https://br105.github.io/fliesmustdie-releases/" style="--pt:var(--flies);--c:rgba(125,255,60,.16);--cl:rgba(125,255,60,.5)">
         <img class="ico" src="assets/fliesmustdie.webp" alt="" style="border-radius:13px">
         <h3>Flies Must Die</h3>
@@ -295,6 +296,15 @@ html.no-js .reveal{opacity:1;transform:none}
         <h3>Flies Must Rush</h3>
         <div class="plat">Android · en pruebas</div>
         <p>Del universo de Flies Must Die. Dirige a un pelotón de ixaris por carriles, rescata a los atrapados y acaba con las moscas. Tiene una demo para jugar en la página.</p>
+        <span class="cta">Ver la página
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+      <a class="card" href="https://br105.github.io/lastbit-releases/" style="--pt:var(--lastbit);--c:rgba(255,98,192,.16);--cl:rgba(255,98,192,.5)">
+        <img class="ico" src="assets/lastbit.webp" alt="" style="border-radius:13px">
+        <h3>Last Bit</h3>
+        <div class="plat">Android · en pruebas</div>
+        <p>Juego de fiesta con 16 minijuegos dentro de una PC vieja. De 1 a 4 personas, cada quien en su celular o todos en uno solo.</p>
         <span class="cta">Ver la página
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </span>
@@ -334,6 +344,8 @@ html.no-js .reveal{opacity:1;transform:none}
           <a href="https://br105.github.io/fliesmustdie-releases/#tester">Ser tester de Flies Must Die</a>
           <a href="https://br105.github.io/fliesmustrush-releases/">Flies Must Rush</a>
           <a href="https://br105.github.io/fliesmustrush-releases/#tester">Ser tester de Flies Must Rush</a>
+          <a href="https://br105.github.io/lastbit-releases/">Last Bit</a>
+          <a href="https://br105.github.io/lastbit-releases/#tester">Ser tester de Last Bit</a>
         </div>
         <div class="foot-col">
           <h4>Apóyanos</h4>
